@@ -47,7 +47,19 @@ The number that answers this is the **leaching fraction (LF)**: the share of the
 
 The answer itself is worked out **on the meter**, by fixed rules from the measurement and the FAO formula, so it is the same every time. The AI analyses, explains and translates, but it never changes the measured numbers or the answer.
 
-## 3. Easy for everyone
+## 3. What it could save
+
+| | Value | How we got it |
+|---|---|---|
+| Water Liwa South farms apply above the recommended ceiling | about 25,000 m³ per hectare per year, 44 % of what they apply | 57,000 − 32,000 [1] |
+| Saving in the screen example (water near 10 dS/m, LF 0.41 where the palm needs 0.22) | 24 % of the water | FAO water balance [4]: saving = 1 − (1 − LF) ÷ (1 − LR) |
+| The same saving on a Liwa South farm | about **13,600 m³ per hectare per year** (13.6 million litres, about 5 Olympic pools of 2,500 m³), over half of the gap to the ceiling | 24 % × 57,000 m³ |
+| Rule of thumb for water near 10 dS/m | every 0.1 of LF above what the palm needs is about 13 % of the water, or about 7,300 m³ per hectare per year | (LF − LR) ÷ (1 − LR) |
+| What "water more" protects | date palm yield falls about 3.6 % for each dS/m of soil salinity above 4 dS/m; 1 % of Al Dhafra's dates is about 870 tonnes a year | [2]; 1 % of 86,904 t [3] |
+
+These are worked examples from published figures, not measurements. The real saving depends on each farm's water and its LF, and that is exactly what Seep measures. Seep only says "water less" when the measured LF is above what the palm needs, so the saving does not cost yield. Less water pumped also means less energy spent on pumping and less groundwater taken from the aquifer.
+
+## 4. Easy for everyone
 
 - **For any age and any level of skill.** Pour two samples, press one button, read one answer. Nothing to set up and no numbers to work out.
 - **Colours guide every step:** blue for IN, amber for OUT, on the funnels, the cups and the screen.
@@ -55,13 +67,13 @@ The answer itself is worked out **on the meter**, by fixed rules from the measur
 - **It speaks your language.** The app reads the answer aloud in Arabic, Urdu or English, so reading is not needed.
 - **One button, in the middle, under your thumb.**
 
-## 4. Who it is for
+## 5. Who it is for
 
 - **Farm owners and managers** in Liwa, who decide the watering schedule.
 - **Pump workers**, who run it every day.
 - **Water and farm agencies in Al Dhafra**, who want farms to use less groundwater without losing yield.
 
-## 5. How we will prove it
+## 6. How we will prove it
 
 | Check | Pass mark | When |
 |---|---|---|
@@ -71,7 +83,7 @@ The answer itself is worked out **on the meter**, by fixed rules from the measur
 | Real people can use it | At least 2 people complete a reading on their own and explain the answer back, with written feedback and a recording | 14 Dec |
 | Salt is accounted for | Salt in = salt out + salt stored, within ±5 % | 17 Dec |
 
-## 6. Plan
+## 7. Plan
 
 | Date | Milestone |
 |---|---|
@@ -82,12 +94,12 @@ The answer itself is worked out **on the meter**, by fixed rules from the measur
 | 16-17 Dec | Salt balance, voice advice and WhatsApp card; hardware freeze |
 | 19 Dec | Final submission: working meter and app, all results, 3-minute video, slides |
 
-## 7. What is in this repository
+## 8. What is in this repository
 
 | | |
 |---|---|
 | [`index.html`](index.html) | The interactive 3D meter and the story, live at https://firaol-tes.github.io/seep/ |
-| `README.md` | The problem, the idea, the proof plan and the timeline |
+| `README.md` | The problem, the idea, what it could save, the proof plan and the timeline |
 
 The designs, photos, code, parts list and test results will be added here as each part is built and tested, and all of them will be here by the final submission on 19 December.
 
