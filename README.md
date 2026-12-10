@@ -4,6 +4,8 @@
 
 Seep is a handheld meter that tells a Liwa date palm farmer, in about two minutes, whether each irrigation really washes the salt below the roots or just wastes water, and whether the farm can **water less, safely**.
 
+We are **designing and building the meter ourselves**: the electronics, the 3D-printed body and the phone app. It is made to be **easy for anyone, of any age and any level of skill**: pour two samples, press one button, read one answer.
+
 Tatweer Hackathon Edition 2 · Track 1: Environment · Liwa, Al Dhafra, Abu Dhabi · Team AEGIS-X
 
 > **Try the meter in 3D:** **https://firaol-tes.github.io/seep/**
@@ -41,17 +43,25 @@ The number that answers this is the **leaching fraction (LF)**: the share of the
 | **No drainage reached the cup** | The cup is empty | Salt is building up: one deep watering, then check again in 2 days |
 
 5. **Where to look first.** A free Sentinel-2 satellite map [6] flags the palms that look most stressed, so the farmer samples those first. Every reading records whether the flag was right.
-6. **Advice people can use.** A phone app explains each answer by voice in Arabic, Urdu and English, keeps each palm's history, and sends a weekly card to the pump worker by WhatsApp.
+6. **AI analysis in the app.** The app keeps each palm's history. Its AI looks at the readings over time, the salt-crust photo taken by the meter's camera and the farm map, finds the trends (for example, salt building up in one block for three weeks), and explains them in plain words, by voice in Arabic, Urdu and English. A weekly card goes to the pump worker by WhatsApp.
 
-The answer is worked out **on the meter**, by fixed rules from the measurement and the FAO formula, so it is the same every time. The app only explains and translates it.
+The answer itself is worked out **on the meter**, by fixed rules from the measurement and the FAO formula, so it is the same every time. The AI analyses, explains and translates, but it never changes the measured numbers or the answer.
 
-## 3. Who it is for
+## 3. Easy for everyone
+
+- **For any age and any level of skill.** Pour two samples, press one button, read one answer. Nothing to set up and no numbers to work out.
+- **Colours guide every step:** blue for IN, amber for OUT, on the funnels, the cups and the screen.
+- **The screen tells you what to do next** and gives one short sentence as the result, not a page of numbers.
+- **It speaks your language.** The app reads the answer aloud in Arabic, Urdu or English, so reading is not needed.
+- **One button, in the middle, under your thumb.**
+
+## 4. Who it is for
 
 - **Farm owners and managers** in Liwa, who decide the watering schedule.
 - **Pump workers**, who run it every day.
 - **Water and farm agencies in Al Dhafra**, who want farms to use less groundwater without losing yield.
 
-## 4. How we will prove it
+## 5. How we will prove it
 
 | Check | Pass mark | When |
 |---|---|---|
@@ -61,7 +71,7 @@ The answer is worked out **on the meter**, by fixed rules from the measurement a
 | Real people can use it | At least 2 people complete a reading on their own and explain the answer back, with written feedback and a recording | 14 Dec |
 | Salt is accounted for | Salt in = salt out + salt stored, within ±5 % | 17 Dec |
 
-## 5. Plan
+## 6. Plan
 
 | Date | Milestone |
 |---|---|
@@ -72,7 +82,7 @@ The answer is worked out **on the meter**, by fixed rules from the measurement a
 | 16-17 Dec | Salt balance, voice advice and WhatsApp card; hardware freeze |
 | 19 Dec | Final submission: working meter and app, all results, 3-minute video, slides |
 
-## 6. What is in this repository
+## 7. What is in this repository
 
 | | |
 |---|---|
