@@ -9,7 +9,7 @@ We are **designing and building the meter ourselves**: the electronics, the 3D-p
 Tatweer Hackathon Edition 2 · Track 1: Environment · Liwa, Al Dhafra, Abu Dhabi · Team AEGIS-X
 
 > **Try the meter in 3D:** **https://firaol-tes.github.io/seep/**
-> Turn it, open the cover, pour the two samples, press the button and see the answer. Press **Play the story** for the whole idea in 7 steps.
+> See where the water comes from and where it goes on a Liwa farm, then turn the meter, pour the two samples, press the button and see the answer. Press **Play the story** for the whole idea in 9 steps.
 
 ---
 
@@ -98,7 +98,7 @@ These are worked examples from published figures, not measurements. The real sav
 
 | | |
 |---|---|
-| [`index.html`](index.html) | The interactive 3D meter and the story, live at https://firaol-tes.github.io/seep/ |
+| [`index.html`](index.html) | The interactive 3D farm and meter, and the story, live at https://firaol-tes.github.io/seep/ |
 | `README.md` | The problem, the idea, what it could save, the proof plan and the timeline |
 
 The designs, photos, code, parts list and test results will be added here as each part is built and tested, and all of them will be here by the final submission on 19 December.

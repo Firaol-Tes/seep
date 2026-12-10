@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seep · the meter in 3D</title>
+<title>Seep · the meter and the farm in 3D</title>
 <meta name="description" content="Seep: a handheld meter that tells Liwa date-palm farms whether each irrigation washes the salt below the roots, or just wastes water.">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;color:#f1f4ef}
@@ -14,23 +14,25 @@ body{background:radial-gradient(ellipse at 55% 45%,#3d4a43 0%,#1b231f 58%,#0b0f0
 #play:hover{background:#7fdcbc}#play i{width:0;height:0;border-left:12px solid #0b2a20;border-top:7px solid transparent;border-bottom:7px solid transparent}
 .hint{position:fixed;right:28px;top:30px;font-size:13px;color:#9aa69f;text-align:right;line-height:1.6}.hint a{color:#5DCAA5}
 .bar{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(20,26,23,.78);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 9px;backdrop-filter:blur(6px);flex-wrap:wrap;justify-content:center;max-width:94vw}
-.bar button,.answers button{border:0;border-radius:30px;padding:9px 16px;font:inherit;font-size:15px;background:transparent;color:#dfe6e1;cursor:pointer}
+.bar button,.answers button{border:0;border-radius:30px;padding:9px 15px;font:inherit;font-size:15px;background:transparent;color:#dfe6e1;cursor:pointer}
 .bar button:hover,.answers button:hover{background:rgba(255,255,255,.08)}
 .bar button.on{background:#2E6B3A;color:#fff}.bar button.pri{background:#5DCAA5;color:#0b2a20;font-weight:600}
+.seg{display:inline-flex;background:rgba(255,255,255,.07);border-radius:30px;padding:2px}.seg button.on{background:#f1f4ef;color:#1b231f;font-weight:600}
+.grp{display:contents}
 .sep{width:1px;height:24px;background:rgba(255,255,255,.15)}
 .answers{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);display:none;gap:4px;align-items:center;background:rgba(20,26,23,.7);border:1px solid rgba(255,255,255,.1);border-radius:30px;padding:5px 8px;flex-wrap:wrap;justify-content:center;max-width:94vw}
 .answers span{font-size:13px;color:#9aa69f;padding:0 6px}.answers button{font-size:14px;padding:7px 12px}.answers button.on{background:#2E6B3A;color:#fff}
 .lab{background:rgba(255,255,255,.93);color:#1d2a22;font-size:13px;padding:5px 11px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:opacity .3s}.lab b{color:#2E6B3A}
-.lab.off{opacity:0}
-#cap{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(660px,92vw);background:rgba(250,250,247,.97);color:#1d2a22;border-radius:18px;padding:18px 22px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.lab.off{opacity:0}.lab.w{white-space:normal;max-width:230px;line-height:1.35}
+#cap{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(680px,92vw);background:rgba(250,250,247,.97);color:#1d2a22;border-radius:18px;padding:18px 22px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 #cap .n{font-size:13px;color:#2E6B3A;font-weight:600;letter-spacing:.5px}#cap h2{margin:4px 0 6px;font-size:21px}#cap p{margin:0;font-size:16px;color:#4b5850;line-height:1.5}
 #cap .row{display:flex;align-items:center;gap:8px;margin-top:12px}#dots{display:flex;gap:6px;flex:1}#dots span{width:8px;height:8px;border-radius:50%;background:#d3d1c7;cursor:pointer}#dots span.on{background:#2E6B3A}
 #cap button{border:1px solid #d3d1c7;background:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}#cap button.pri{background:#2E6B3A;color:#fff;border-color:#2E6B3A}
-.foot{position:fixed;left:32px;bottom:30px;font-size:12px;color:#7f8b84;max-width:260px;line-height:1.5}
+.foot{position:fixed;left:32px;bottom:30px;font-size:12px;color:#7f8b84;max-width:250px;line-height:1.5}
 #err{display:none;position:fixed;inset:0;place-items:center;text-align:center;font-size:18px;color:#c9d3cc;padding:20px}
 body.story .bar,body.story .hint,body.story .hud,body.story .answers,body.story .foot{display:none!important}body.story #cap{display:block}
-@media(max-width:900px){.foot{display:none}}
-@media(max-width:700px){.hud{left:18px;top:16px;right:18px}.hud h1{font-size:34px}.hud p{font-size:15px;margin-bottom:10px}.hint{display:none}.bar button{padding:8px 11px;font-size:14px}.answers{bottom:118px}}
+@media(max-width:1100px){.foot{display:none}}
+@media(max-width:700px){.hud{left:18px;top:16px;right:18px}.hud h1{font-size:34px}.hud p{font-size:15px;margin-bottom:10px}.hint{display:none}.bar button{padding:8px 10px;font-size:14px}}
 </style></head><body>
 <div id="stage"></div>
 <header class="hud">
@@ -41,11 +43,14 @@ body.story .bar,body.story .hint,body.story .hud,body.story .answers,body.story 
 </header>
 <div class="hint">Drag to turn · scroll or pinch to zoom<br><a href="https://github.com/Firaol-Tes/seep">About the project</a></div>
 <div class="answers" id="answers"><span>The five answers:</span><button data-a="0">Water less</button><button data-a="1">OK, keep going</button><button data-a="2">Water more</button><button data-a="3">Too salty</button><button data-a="4">Cup empty</button></div>
-<nav class="bar" id="bar" aria-label="Try the meter">
- <button id="bCover">Open cover</button><button id="bIn">Pour IN</button><button id="bOut">Pour OUT</button><button id="bRead" class="pri">Press the button</button>
+<nav class="bar" id="bar" aria-label="Explore Seep">
+ <span class="seg"><button id="vMeter" class="on">Meter</button><button id="vFarm">On the farm</button></span>
+ <span class="sep"></span>
+ <span class="grp" id="gMeter"><button id="bCover">Open cover</button><button id="bIn">Pour IN</button><button id="bOut">Pour OUT</button><button id="bRead" class="pri">Press the button</button><button id="bPhone">Phone app</button></span>
+ <span class="grp" id="gFarm" style="display:none"><button id="bFlow" class="on">Water flow</button></span>
  <span class="sep"></span><button id="bLab" class="on">Labels</button><button id="bSpin" class="on">Spin</button><button id="bReset">Reset</button>
 </nav>
-<div class="foot">The meter we are building, seen from outside. Screen values are examples, not measurements.</div>
+<div class="foot">The meter we are building, and how it is used on a farm. Not to scale. Screen values are examples, not measurements.</div>
 <div id="cap" role="dialog" aria-label="Story"><div class="n" id="capN"></div><h2 id="capH"></h2><p id="capP"></p>
  <div class="row"><div id="dots"></div><button id="cBack">Back</button><button id="cNext" class="pri">Next</button><button id="cExit">Close</button></div></div>
 <div id="err">The 3D view needs WebGL and an internet connection to load.<br>Please open this page in Chrome, Edge or Safari while online.</div>
@@ -59,7 +64,8 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js'
 window.__ok=true
-const $=id=>document.getElementById(id), V=(x,y,z)=>new THREE.Vector3(x,y,z), small=innerWidth<700
+const $=id=>document.getElementById(id), V=(x,y,z)=>new THREE.Vector3(x,y,z), small=innerWidth<700, PI=Math.PI
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647
 
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight)
@@ -70,37 +76,33 @@ const labelR=new CSS2DRenderer();labelR.setSize(innerWidth,innerHeight);labelR.d
 
 const scene=new THREE.Scene()
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture
-const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.1,200)
-const HOME={p:small?V(22,20,28):V(17.5,14.5,20.5),t:V(0,2.6,0.3)}
-camera.position.copy(HOME.p)
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.1,500)
 const controls=new OrbitControls(camera,renderer.domElement)
-controls.target.copy(HOME.t);controls.enableDamping=true;controls.minDistance=8;controls.maxDistance=48;controls.maxPolarAngle=Math.PI*0.6
-controls.autoRotate=true;controls.autoRotateSpeed=0.7
+controls.enableDamping=true;controls.maxPolarAngle=PI*0.62;controls.autoRotate=true;controls.autoRotateSpeed=0.6
 
-const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(9,20,11);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
-Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:60});sun.shadow.radius=6;sun.shadow.bias=-0.0004
+const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-0.0004
 scene.add(sun,new THREE.HemisphereLight(0xdfeee6,0x2a302c,0.55))
-const ground=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.ShadowMaterial({opacity:0.3}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground)
+const ground=new THREE.Mesh(new THREE.CircleGeometry(120,64),new THREE.ShadowMaterial({opacity:0.3}));ground.rotation.x=-PI/2;ground.receiveShadow=true;scene.add(ground)
 
 const M=(c,r=0.5,m=0,extra={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...extra})
 const BLUE=0x378ADD,AMBER=0xEF9F27,WIN=0x85B7EB,WOUT=0xF5C47A
 const mTop=M(0xF3F1EA,0.42),mBot=M(0xD8D4C7,0.6),mGreen=M(0x2E6B3A,0.36),mDark=M(0x1b201d,0.45),mGrey=M(0x9aa19c,0.35,0.4)
-const meter=new THREE.Group();scene.add(meter)
 function mesh(g,m,x=0,y=0,z=0,par=meter){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o}
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 
-// body: 170 x 75 x 40 mm (1 unit = 10 mm), long side along z; wet end at +z, the screen's end at -z
+/* =========================== THE METER (1 unit = 10 mm) =========================== */
+const meter=new THREE.Group();scene.add(meter)
 mesh(new RoundedBoxGeometry(7.5,2.1,17,5,0.55),mBot,0,1.05,0)
 mesh(new RoundedBoxGeometry(7.46,2.0,16.96,5,0.55),mTop,0,3.0,0)
 mesh(new RoundedBoxGeometry(6.6,0.05,6.9,2,0.02),M(0xE2DED2,0.65),0,4.0,4.35)
 
-// two pour funnels (IN blue, OUT amber), each with its own spout at the end face
 const wet={}
 function funnel(key,x,col,wcol){
  const g=new THREE.Group();g.position.set(x,4.0,2.4);meter.add(g)
- const rim=mesh(new THREE.TorusGeometry(1.3,0.11,16,64),M(col,0.35),0,0.05,0,g);rim.rotation.x=Math.PI/2
+ const rim=mesh(new THREE.TorusGeometry(1.3,0.11,16,64),M(col,0.35),0,0.05,0,g);rim.rotation.x=PI/2
  mesh(new THREE.CylinderGeometry(1.28,0.42,1.6,48,1,true),M(0x2b3330,0.75,0,{side:THREE.DoubleSide}),0,-0.8,0,g)
- const water=mesh(new THREE.CircleGeometry(1,48),M(wcol,0.08,0,{transparent:true,opacity:0.93}),0,-1.4,0,g);water.rotation.x=-Math.PI/2;water.visible=false
- const sp=mesh(new THREE.CylinderGeometry(0.2,0.25,0.6,24),M(col,0.4),x,1.25,8.62);sp.rotation.x=Math.PI/2
+ const water=mesh(new THREE.CircleGeometry(1,48),M(wcol,0.08,0,{transparent:true,opacity:0.93}),0,-1.4,0,g);water.rotation.x=-PI/2;water.visible=false
+ const sp=mesh(new THREE.CylinderGeometry(0.2,0.25,0.6,24),M(col,0.4),x,1.25,8.62);sp.rotation.x=PI/2
  const drop=mesh(new THREE.SphereGeometry(0.11,16,12),M(wcol,0.1,0,{transparent:true,opacity:0.9}),x,1.2,8.95);drop.visible=false
  const cup=new THREE.Group();cup.position.set(x+(x<0?-0.9:0.9),8.1,2.4);cup.rotation.z=x<0?-1.05:1.05;cup.visible=false;meter.add(cup)
  mesh(new THREE.CylinderGeometry(0.62,0.5,1.3,32,1,true),M(col,0.25,0,{transparent:true,opacity:0.55,side:THREE.DoubleSide}),0,0,0,cup)
@@ -111,38 +113,31 @@ funnel('in',-1.9,BLUE,WIN);funnel('out',1.9,AMBER,WOUT)
 const coneR=y=>0.42+(1.28-0.42)*(y+1.6)/1.6
 function setLevel(w,f){w.level=f;w.water.visible=f>0.01;const y=-1.45+1.15*f;w.water.position.y=y;w.water.scale.setScalar(coneR(y))}
 
-// flip cover, hinged at the wall in the middle: open, it stands up as a splash guard
 const pivot=new THREE.Group();pivot.position.set(0,4.14,0.7);meter.add(pivot)
 mesh(new RoundedBoxGeometry(7.0,0.32,7.55,4,0.14),mGreen,0,0.16,3.78,pivot)
-const hinge=mesh(new THREE.CylinderGeometry(0.17,0.17,6.6,20),M(0x24572f,0.4),0,4.14,0.7);hinge.rotation.z=Math.PI/2
-function textPlane(lines,w,h,par,pos,opts={}){
- const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const x=c.getContext('2d')
- lines.forEach(l=>{x.font=l.f;x.fillStyle=l.c;x.textAlign=l.a||'center';x.textBaseline='middle';x.fillText(l.t,l.x*c.width,l.y*c.height)})
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8
- const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,...opts}));p.rotation.x=-Math.PI/2;p.position.copy(pos);par.add(p);return p
+mesh(new THREE.CylinderGeometry(0.17,0.17,6.6,20),M(0x24572f,0.4),0,4.14,0.7).rotation.z=PI/2
+function textPlane(lines,w,h,par,pos){
+ const t=canvasTex(1024,Math.round(1024*h/w),(x,W,H)=>lines.forEach(l=>{x.font=l.f;x.fillStyle=l.c;x.textAlign='center';x.textBaseline='middle';x.fillText(l.t,l.x*W,l.y*H)}))
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));p.rotation.x=-PI/2;p.position.copy(pos);par.add(p);return p
 }
-textPlane([{t:'IN',x:.25,y:.5,f:'600 150px system-ui,Segoe UI,sans-serif',c:'#9fd6ff'},{t:'OUT',x:.75,y:.5,f:'600 150px system-ui,Segoe UI,sans-serif',c:'#ffc978'}],6.4,2.2,pivot,V(0,0.33,1.75))
-textPlane([{t:'Seep',x:.5,y:.5,f:'600 300px system-ui,Segoe UI,sans-serif',c:'#2E6B3A'}],2.6,0.85,meter,V(0,4.006,-7.75))
+const F='system-ui,Segoe UI,sans-serif'
+textPlane([{t:'IN',x:.25,y:.5,f:`600 150px ${F}`,c:'#9fd6ff'},{t:'OUT',x:.75,y:.5,f:`600 150px ${F}`,c:'#ffc978'}],6.4,2.2,pivot,V(0,0.33,1.75))
+textPlane([{t:'Seep',x:.5,y:.5,f:`600 300px ${F}`,c:'#2E6B3A'}],2.6,0.85,meter,V(0,4.006,-7.75))
 
-// one button in the middle
 const btnG=new THREE.Group();btnG.position.set(0,4.0,-0.8);meter.add(btnG)
-mesh(new THREE.TorusGeometry(0.8,0.07,12,48),mGrey,0,0.02,0,btnG).rotation.x=Math.PI/2
+mesh(new THREE.TorusGeometry(0.8,0.07,12,48),mGrey,0,0.02,0,btnG).rotation.x=PI/2
 const btn=mesh(new THREE.CylinderGeometry(0.62,0.64,0.32,40),mGreen,0,0.16,0,btnG)
 
-// round screen at the top end, tilted 15 degrees toward the user
 const pod=new THREE.Group();pod.position.set(0,4.0,-5.0);pod.rotation.x=THREE.MathUtils.degToRad(15);meter.add(pod)
 mesh(new THREE.CylinderGeometry(2.2,2.32,0.9,64),mGreen,0,0.15,0,pod)
 mesh(new THREE.CylinderGeometry(1.95,1.95,0.06,64),mDark,0,0.61,0,pod)
 const cv=document.createElement('canvas');cv.width=cv.height=512;const cx=cv.getContext('2d')
 const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8
-const glass=new THREE.Mesh(new THREE.CircleGeometry(1.8,64),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));glass.rotation.x=-Math.PI/2;glass.position.y=0.65;pod.add(glass)
-mesh(new THREE.RingGeometry(1.8,1.95,64),M(0x0d1512,0.2,0.2),0,0.651,0,pod).rotation.x=-Math.PI/2
-
-// USB-C at the top end, camera window underneath
+const glass=new THREE.Mesh(new THREE.CircleGeometry(1.8,64),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));glass.rotation.x=-PI/2;glass.position.y=0.65;pod.add(glass)
+mesh(new THREE.RingGeometry(1.8,1.95,64),M(0x0d1512,0.2,0.2),0,0.651,0,pod).rotation.x=-PI/2
 mesh(new RoundedBoxGeometry(1.0,0.36,0.2,2,0.08),mDark,0,1.6,-8.5)
 mesh(new THREE.CylinderGeometry(0.45,0.45,0.05,32),mDark,0,-0.02,-5.0)
 
-// screen
 const ANS=[
  {big:'LF 0.41',sub:'needs 0.22',say:['Water less','save 24 %'],col:'#5DCAA5'},
  {big:'LF 0.24',sub:'needs 0.22',say:['OK,','keep going'],col:'#9FE1CB'},
@@ -150,7 +145,7 @@ const ANS=[
  {big:'LF 0.45',sub:'needs 0.46',say:['Water too salty:','blend or treat'],col:'#F09595'},
  {big:'Cup empty',sub:'no drainage',say:['Deep watering,','check in 2 days'],col:'#85B7EB'}]
 const S={open:false,in:false,out:false,busy:false,ans:-1}
-function T(s,y,size,col,w=600){cx.fillStyle=col;cx.font=`${w} ${size}px system-ui,Segoe UI,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,256,y)}
+function T(s,y,size,col,w=600){cx.fillStyle=col;cx.font=`${w} ${size}px ${F}`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,256,y)}
 function screen(k,i){
  cx.fillStyle='#0a110e';cx.fillRect(0,0,512,512);cx.strokeStyle='#17352a';cx.lineWidth=12;cx.beginPath();cx.arc(256,256,238,0,7);cx.stroke()
  if(k==='idle'){T('Seep',205,92,'#ffffff',700);T('Pour IN and OUT,',290,30,'#9FE1CB',500);T('then press the button',330,28,'#8f9b94',400)}
@@ -161,21 +156,191 @@ function screen(k,i){
 }
 screen('idle')
 
-// labels
-const LABS={}
-function lab(key,html,par,pos){const d=document.createElement('div');d.className='lab';d.innerHTML=html;const o=new CSS2DObject(d);o.position.copy(pos);par.add(o);LABS[key]=d}
-lab('in','<b>IN</b> funnel: water from the dripper',meter,V(-3.4,5.0,3.6))
-lab('out','<b>OUT</b> funnel: water from the buried cup',meter,V(3.6,5.0,3.6))
-lab('cover','<b>Flip cover</b>: a splash guard when open',pivot,V(0,0.7,6.6))
-lab('spout','Extra water runs out of the <b>spouts</b>',meter,V(0,1.3,9.7))
-lab('button','<b>One button</b>, in the middle',meter,V(0,5.0,-0.8))
-lab('screen','<b>Round screen</b>: one clear answer',meter,V(0,6.7,-5.6))
-lab('camera','<b>Camera</b> underneath reads the palm\'s QR tag',meter,V(4.4,0.5,-5.0))
-let labelsOn=!small
-function showLabels(keys){Object.entries(LABS).forEach(([k,d])=>d.classList.toggle('off',!(keys?keys.includes(k):labelsOn)))}
-showLabels();$('bLab').classList.toggle('on',labelsOn)
+// the phone app beside the meter (example screen)
+const phone=new THREE.Group();phone.position.set(-12.2,0,1.2);phone.rotation.y=0.22;phone.visible=false;meter.add(phone)
+mesh(new RoundedBoxGeometry(7.6,0.8,15.6,4,0.9),M(0x15191a,0.35,0.3),0,0.4,0,phone)
+const phoneTex=canvasTex(560,1150,(g,W,H)=>{
+ g.fillStyle='#f6f5f0';g.fillRect(0,0,W,H)
+ g.fillStyle='#2E6B3A';g.fillRect(0,0,W,150);g.fillStyle='#fff';g.font=`700 46px ${F}`;g.textAlign='left';g.textBaseline='middle';g.fillText('Seep',36,62);g.font=`500 26px ${F}`;g.fillText('Palm A-12 · this week',36,112)
+ g.fillStyle='#e3f4ec';g.beginPath();g.roundRect(28,180,W-56,222,26);g.fill()
+ g.fillStyle='#0f6e56';g.font=`700 54px ${F}`;g.fillText('Water 24 % less',52,245)
+ g.fillStyle='#2c3a33';g.font=`400 27px ${F}`;['Salt is leaving the roots well.','You can shorten each watering','by about a quarter.'].forEach((l,j)=>g.fillText(l,52,300+j*36))
+ g.fillStyle='#5c6b63';g.font=`600 24px ${F}`;g.fillText('LEACHING, LAST 6 WEEKS',36,452)
+ const cx0=60,cy0=690,cw=W-110,ch=200;g.strokeStyle='#d6d3c8';g.lineWidth=2;g.strokeRect(cx0,cy0-ch,cw,ch)
+ const yv=v=>cy0-v/0.5*ch;g.fillStyle='rgba(239,159,39,.18)';g.fillRect(cx0,yv(0.27),cw,yv(0.17)-yv(0.27))
+ g.fillStyle='#b06a10';g.font=`500 21px ${F}`;g.fillText('what the palm needs',cx0+12,yv(0.22)+4)
+ const pts=[0.30,0.33,0.35,0.38,0.40,0.41];g.strokeStyle='#2E6B3A';g.lineWidth=6;g.beginPath();pts.forEach((v,j)=>{const x=cx0+20+j*(cw-40)/5;j?g.lineTo(x,yv(v)):g.moveTo(x,yv(v))});g.stroke()
+ pts.forEach((v,j)=>{g.fillStyle='#2E6B3A';g.beginPath();g.arc(cx0+20+j*(cw-40)/5,yv(v),9,0,7);g.fill()})
+ g.fillStyle='#1d2a22';g.beginPath();g.roundRect(28,740,W-56,104,52);g.fill();g.fillStyle='#5DCAA5';g.beginPath();g.moveTo(70,768);g.lineTo(70,816);g.lineTo(108,792);g.fill()
+ g.fillStyle='#fff';g.font=`600 30px ${F}`;g.fillText('Listen',128,792);g.font=`500 28px ${F}`;g.fillStyle='#cfe9df';g.textAlign='right';g.fillText('العربية · اردو · English',W-52,792);g.textAlign='left'
+ g.fillStyle='#e8f0fb';g.beginPath();g.roundRect(28,870,W-56,120,22);g.fill();g.fillStyle='#185fa5';g.font=`600 27px ${F}`;g.fillText('AI: salt in block A is going down.',52,912);g.font=`400 25px ${F}`;g.fillStyle='#2c3a33';g.fillText('Weekly card sent to the pump worker ✓',52,954)
+ g.fillStyle='#9aa39e';g.font=`500 22px ${F}`;g.textAlign='center';g.fillText('Example screen',W/2,1100)})
+const phScr=new THREE.Mesh(new THREE.PlaneGeometry(6.9,14.2),new THREE.MeshBasicMaterial({map:phoneTex,toneMapped:false}));phScr.rotation.x=-PI/2;phScr.position.y=0.81;phone.add(phScr)
 
-// little animation engine
+/* =========================== THE FARM (1 unit = 20 cm) =========================== */
+const farm=new THREE.Group();farm.visible=false;scene.add(farm)
+const fm=(g,m,x,y,z)=>mesh(g,m,x,y,z,farm)
+const PPU=64, U=x=>(x+16)*PPU, Yv=y=>-y*PPU
+function grain(g,W,H,a=.1){for(let i=0;i<W*H/55;i++){g.fillStyle=rnd()<.5?`rgba(90,65,30,${a})`:`rgba(255,250,235,${a+.02})`;g.fillRect(rnd()*W,rnd()*H,1+rnd()*2,1+rnd()*2)}}
+function soilBase(g,W,H){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#e2cd9c');gr.addColorStop(.1,'#d5bb86');gr.addColorStop(.6,'#c7a872');gr.addColorStop(1,'#b39260');g.fillStyle=gr;g.fillRect(0,0,W,H);grain(g,W,H)
+ g.strokeStyle='rgba(120,90,50,.13)';g.lineWidth=2;for(let k=1;k<6;k++){const y0=k*H/6;g.beginPath();for(let x=0;x<=W;x+=24){const y=y0+Math.sin(x/170+k*1.7)*7;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}}
+function aquiferBase(g,W,H){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#86aec2');gr.addColorStop(1,'#3f6f8f');g.fillStyle=gr;g.fillRect(0,0,W,H);grain(g,W,H,.07)
+ g.strokeStyle='rgba(225,242,255,.45)';g.lineWidth=2.5;for(let k=0;k<40;k++){const x=rnd()*W,y=12+rnd()*(H-24);g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+16,y-6,x+32,y);g.stroke()}}
+
+// upper block: the root zone in section (front face); y 0 to -9.4
+const UH=9.4
+const frontTex=canvasTex(32*PPU,UH*PPU,(g,W,H)=>{
+ soilBase(g,W,H)
+ // wetted bulb under the IN dripper, and the drainage below it
+ g.save();g.translate(U(-3),Yv(-1.6));g.scale(1,1.12);let rg=g.createRadialGradient(0,0,0,0,0,4.3*PPU);rg.addColorStop(0,'rgba(92,66,36,.55)');rg.addColorStop(.72,'rgba(100,74,42,.36)');rg.addColorStop(1,'rgba(100,74,42,0)');g.fillStyle=rg;g.beginPath();g.arc(0,0,4.3*PPU,0,7);g.fill();g.restore()
+ const dg=g.createLinearGradient(0,Yv(-5),0,H);dg.addColorStop(0,'rgba(95,70,40,.28)');dg.addColorStop(1,'rgba(95,70,40,0)');g.fillStyle=dg;g.beginPath();g.moveTo(U(-6.2),Yv(-5));g.lineTo(U(0.2),Yv(-5));g.lineTo(U(0.8),H);g.lineTo(U(-6.8),H);g.fill()
+ // roots
+ g.lineCap='round'
+ for(let i=0;i<110;i++){const sx=U(-3+(rnd()-.5)*2.4),sy=Yv(-0.1-rnd()*0.5),a=PI*(0.1+0.8*rnd()),len=(1.2+rnd()*rnd()*6)*PPU
+  const ex=sx+Math.cos(a)*len,ey=Math.min(sy+Math.sin(a)*len*1.05,Yv(-7.6)),c1x=sx+(rnd()-.5)*len*.7,c1y=sy+len*.35
+  g.strokeStyle=`rgba(${90+rnd()*35|0},${58+rnd()*22|0},32,${.5+rnd()*.4})`;g.lineWidth=1+rnd()*4*Math.max(.15,1-len/(7*PPU));g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(c1x,c1y,ex,ey);g.stroke()}
+ // salt: at the edge of the wetted bulb and as a crust on the surface
+ for(let i=0;i<900;i++){const a=PI*(-0.04+1.08*rnd()),r=4.25*PPU*(0.95+rnd()*.1),x=U(-3)+Math.cos(a)*r,y=Yv(-1.6)+Math.sin(a)*r*1.12;if(y<2)continue;g.fillStyle=`rgba(255,255,255,${.45+rnd()*.5})`;g.fillRect(x,y,2+rnd()*2.5,2+rnd()*2.5)}
+ for(let i=0;i<500;i++){const side=rnd()<.5?-1:1,x=U(-3+side*(3.4+rnd()*2.2)),y=rnd()*14;g.fillStyle=`rgba(255,255,255,${.6+rnd()*.4})`;g.fillRect(x,y,2+rnd()*3,2+rnd()*2)}
+ // buried sampler: funnel and cup about 1 m deep, thin tube to the surface
+ g.fillStyle='#ddc794';g.beginPath();g.moveTo(U(-3.95),Yv(-4.1));g.lineTo(U(-2.05),Yv(-4.1));g.lineTo(U(-2.78),Yv(-4.85));g.lineTo(U(-3.22),Yv(-4.85));g.closePath();g.fill()
+ for(let i=0;i<60;i++){g.fillStyle=`rgba(120,120,110,${.5+rnd()*.4})`;const x=U(-3.6+rnd()*1.2),y=Yv(-4.2-rnd()*0.5);g.beginPath();g.arc(x,y,2+rnd()*3,0,7);g.fill()}
+ g.strokeStyle='#2f3532';g.lineWidth=6;g.beginPath();g.moveTo(U(-3.95),Yv(-4.1));g.lineTo(U(-3.22),Yv(-4.85));g.moveTo(U(-2.05),Yv(-4.1));g.lineTo(U(-2.78),Yv(-4.85));g.stroke()
+ g.fillStyle='rgba(245,196,122,.95)';g.fillRect(U(-3.42),Yv(-5.35),0.84*PPU,0.7*PPU)
+ g.strokeStyle='#f3f1ea';g.lineWidth=7;g.beginPath();g.moveTo(U(-3.45),Yv(-4.85));g.lineTo(U(-3.45),Yv(-6.1));g.lineTo(U(-2.55),Yv(-6.1));g.lineTo(U(-2.55),Yv(-4.85));g.stroke()
+ g.strokeStyle='#3a3f3c';g.lineWidth=9;g.beginPath();g.moveTo(U(-2.78),Yv(-5.95));g.lineTo(U(-2.78),0);g.stroke();g.strokeStyle='#fafafa';g.lineWidth=5;g.stroke()
+ // well casing with the riser pipe
+ g.fillStyle='#8f989b';g.fillRect(U(11.68),0,0.64*PPU,H);g.fillStyle='#5c9fd6';g.fillRect(U(11.9),0,0.2*PPU,H);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(U(11.68),0,5,H);g.fillRect(U(12.32)-5,0,5,H)
+ // depth ruler
+ g.strokeStyle='rgba(40,30,20,.75)';g.fillStyle='rgba(40,30,20,.85)';g.lineWidth=3;g.font=`600 30px ${F}`;g.textAlign='left';g.textBaseline='middle';g.beginPath();g.moveTo(U(-15.3),0);g.lineTo(U(-15.3),Yv(-7.5));g.stroke()
+ ;[[0,'0'],[-2.5,'0.5 m'],[-5,'1 m'],[-7.5,'1.5 m']].forEach(([y,t])=>{g.beginPath();g.moveTo(U(-15.3),Yv(y));g.lineTo(U(-14.9),Yv(y));g.stroke();g.fillText(t,U(-14.75),Math.max(18,Yv(y)))})
+})
+const DRIP=[];const ring=(x,z,r,n)=>{for(let k=0;k<n;k++){const a=PI/2+k*2*PI/n;DRIP.push([x+r*Math.cos(a),z+r*Math.sin(a)])}}
+ring(-3,4,5,6);ring(9,-7,4,5);ring(-11,-8,4,5)
+const sideTex=canvasTex(22*PPU,UH*PPU,soilBase)
+const topTex=canvasTex(1024,704,(g,W,H)=>{const P=32,X=x=>(x+16)*P,Z=z=>(z+12)*P
+ g.fillStyle='#dcc795';g.fillRect(0,0,W,H);grain(g,W,H,.09)
+ g.strokeStyle='rgba(150,115,70,.16)';g.lineWidth=3;for(let k=0;k<26;k++){const z0=k*28+8;g.beginPath();for(let x=0;x<=W;x+=16){const z=z0+Math.sin(x/60+k)*5;x?g.lineTo(x,z):g.moveTo(x,z)}g.stroke()}
+ const spot=(x,z,r)=>{const rg=g.createRadialGradient(X(x),Z(z),0,X(x),Z(z),r*P);rg.addColorStop(0,'rgba(110,80,45,.55)');rg.addColorStop(.8,'rgba(110,80,45,.3)');rg.addColorStop(1,'rgba(110,80,45,0)');g.fillStyle=rg;g.beginPath();g.arc(X(x),Z(z),r*P,0,7);g.fill()
+  for(let i=0;i<140;i++){const a=rnd()*7,rr=r*P*(1+rnd()*.25);g.fillStyle=`rgba(255,255,255,${.5+rnd()*.5})`;g.fillRect(X(x)+Math.cos(a)*rr,Z(z)+Math.sin(a)*rr,2+rnd()*2,2+rnd()*2)}}
+ DRIP.forEach(d=>spot(d[0],d[1],1.5))})
+const soilM=t=>new THREE.MeshStandardMaterial({map:t,roughness:.95})
+const upper=fm(new THREE.BoxGeometry(32,UH,22),[soilM(sideTex),soilM(sideTex),soilM(topTex),M(0x9a7d52,1),soilM(frontTex),soilM(sideTex)],0,-UH/2,-1)
+// the aquifer, drawn far below (not to scale)
+const aqFront=canvasTex(32*PPU,2.2*PPU,(g,W,H)=>{aquiferBase(g,W,H);g.fillStyle='#8f989b';g.fillRect(U(11.68),0,0.64*PPU,H);g.fillStyle='#5c9fd6';g.fillRect(U(11.9),0,0.2*PPU,H);g.fillStyle='#2b3a40';for(let y=10;y<H-8;y+=16)g.fillRect(U(11.72),y,0.56*PPU,5)})
+const aqSide=canvasTex(22*PPU,2.2*PPU,aquiferBase)
+const aqM=t=>new THREE.MeshStandardMaterial({map:t,roughness:.6})
+fm(new THREE.BoxGeometry(32,2.2,22),[aqM(aqSide),aqM(aqSide),M(0x6f97ad,.5),M(0x2e4d60,1),aqM(aqFront),aqM(aqSide)],0,-11.5,-1)
+fm(new THREE.CylinderGeometry(0.32,0.32,1.0,20),M(0x8f989b,.4,.5),12,-9.9,9.6)
+
+// well, pump and drip lines
+fm(new THREE.BoxGeometry(2.4,0.3,2.2),M(0xb9b4a8,.9),12,0.15,8.85)
+fm(new THREE.CylinderGeometry(0.55,0.6,1.4,24),M(0x3a6ea5,.4,.3),12,1.0,8.85)
+fm(new THREE.CylinderGeometry(0.62,0.62,0.2,24),M(0x2b4f78,.4,.3),12,1.78,8.85)
+const pipeM=M(0x1d1f1e,.55)
+function tube(pts,r,mat,straight=false){let c;if(straight){c=new THREE.CurvePath();for(let i=1;i<pts.length;i++)c.add(new THREE.LineCurve3(V(...pts[i-1]),V(...pts[i])))}else c=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)),false,'centripetal');const o=new THREE.Mesh(new THREE.TubeGeometry(c,80,r,8,false),mat);o.castShadow=true;farm.add(o);return c}
+const MAIN=[[11.45,1.0,8.85],[10.9,0.12,8.85],[6,0.12,8.85],[3,0.12,7.5],[1.33,0.12,6.5]]
+tube(MAIN,0.11,pipeM)
+tube([[10.9,0.12,8.3],[10.9,0.12,-3],[-11,0.12,-3],[-11,0.12,-4]],0.09,pipeM,true)
+;[[-3,4,5],[9,-7,4],[-11,-8,4]].forEach(([x,z,r])=>{const t=fm(new THREE.TorusGeometry(r,0.08,8,96),pipeM,x,0.1,z);t.rotation.x=PI/2})
+DRIP.forEach((d,i)=>fm(new THREE.CylinderGeometry(0.13,0.13,0.26,12),i===0?M(BLUE,.4):M(0x111111,.5),d[0],0.16,d[1]))
+// sampler tube and cap at the surface, with the palm's QR tag
+fm(new THREE.CylinderGeometry(0.06,0.06,1.0,10),M(0xfafafa,.4),-2.78,0.5,9.85)
+fm(new THREE.CylinderGeometry(0.14,0.14,0.22,16),M(AMBER,.4),-2.78,1.08,9.85)
+fm(new THREE.BoxGeometry(0.08,1.5,0.08),M(0xcfc8b8,.8),-1.7,0.75,9.4)
+const qrTex=canvasTex(210,210,(g,W)=>{g.fillStyle='#fff';g.fillRect(0,0,W,W);const c=W/21;g.fillStyle='#111';for(let i=0;i<21;i++)for(let j=0;j<21;j++)if(rnd()<.45)g.fillRect(i*c,j*c,c,c);[[0,0],[14,0],[0,14]].forEach(([a,b])=>{g.fillStyle='#fff';g.fillRect(a*c,b*c,7*c,7*c);g.fillStyle='#111';g.fillRect(a*c,b*c,7*c,7*c);g.fillStyle='#fff';g.fillRect((a+1)*c,(b+1)*c,5*c,5*c);g.fillStyle='#111';g.fillRect((a+2)*c,(b+2)*c,3*c,3*c)})})
+const qr=fm(new THREE.BoxGeometry(0.75,0.75,0.04),[M(0xffffff),M(0xffffff),M(0xffffff),M(0xffffff),new THREE.MeshStandardMaterial({map:qrTex,roughness:.6}),M(0xffffff)],-1.7,1.55,9.44)
+
+// date palms
+const trunkTex=canvasTex(256,256,(g,W,H)=>{g.fillStyle='#6f5236';g.fillRect(0,0,W,H);for(let r=0;r<9;r++)for(let c=-1;c<5;c++){const x=c*W/4+(r%2?W/8:0),y=r*H/8;g.fillStyle=['#8d6b45','#735536','#9b7b52'][(r+c+9)%3];g.beginPath();g.moveTo(x,y-H/14);g.lineTo(x+W/8,y+H/16);g.lineTo(x,y+H/7);g.lineTo(x-W/8,y+H/16);g.closePath();g.fill();g.strokeStyle='rgba(40,25,10,.55)';g.lineWidth=3;g.stroke()}})
+trunkTex.wrapS=trunkTex.wrapT=THREE.RepeatWrapping;trunkTex.repeat.set(3,9)
+const trunkM=new THREE.MeshStandardMaterial({map:trunkTex,bumpMap:trunkTex,bumpScale:2,roughness:.95})
+const leafGeo=new THREE.PlaneGeometry(0.13,1,1,1).translate(0,0.5,0)
+const leafM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85,side:THREE.DoubleSide})
+const rachisM=M(0x9b9258,.8)
+function palm(x,z,h,sc,dates){
+ const tg=new THREE.CylinderGeometry(1.05*sc,1.5*sc,h,18,40).translate(0,h/2,0),pa=tg.attributes.position
+ for(let i=0;i<pa.count;i++){const y=pa.getY(i),k=1+0.07*Math.max(0,Math.sin(y*4.3));pa.setX(i,pa.getX(i)*k);pa.setZ(i,pa.getZ(i)*k)}
+ tg.computeVertexNormals();const tr=fm(tg,trunkM,x,0,z);tr.rotation.y=rnd()*6
+ const top=V(x,h,z),n=28,per=36,leaves=new THREE.InstancedMesh(leafGeo,leafM,n*per*2);leaves.castShadow=true;farm.add(leaves)
+ const mtx=new THREE.Matrix4(),col=new THREE.Color(),up=V(0,1,0);let li=0
+ for(let f=0;f<n;f++){
+  const a=f*2.39996+rnd()*0.3,e0=THREE.MathUtils.degToRad(82-76*(f/n)+(rnd()-.5)*10),L=14*sc*(0.85+0.3*rnd()),pts=[]
+  for(let k=0;k<=12;k++){const s=L*k/12,hz=s*Math.cos(e0),vt=s*Math.sin(e0)-0.05*s*s/sc;pts.push(V(top.x+Math.cos(a)*hz,top.y+vt,top.z+Math.sin(a)*hz))}
+  const cur=new THREE.CatmullRomCurve3(pts),r=new THREE.Mesh(new THREE.TubeGeometry(cur,16,0.11*sc,5),rachisM);r.castShadow=true;farm.add(r)
+  for(let j=0;j<per;j++){const t=0.1+0.88*j/(per-1),P=cur.getPointAt(t),Tn=cur.getTangentAt(t),S0=V(Tn.z,0,-Tn.x).normalize()
+   for(const side of[-1,1]){const D=S0.clone().multiplyScalar(side).addScaledVector(Tn,0.85).addScaledVector(up,0.6).normalize()
+    const len=(2.5*Math.pow(Math.sin(PI*Math.min(0.999,t*1.05)),0.5)+0.3)*sc,Z=Tn.clone().cross(D).normalize(),X=D.clone().cross(Z).normalize(),Z2=X.clone().cross(D)
+    mtx.makeBasis(X,D.clone().multiplyScalar(len),Z2).setPosition(P);leaves.setMatrixAt(li,mtx);col.setHSL(0.22+rnd()*0.05,0.32+rnd()*0.14,0.22+rnd()*0.08+0.05*(f/n));leaves.setColorAt(li,col);li++}}
+ }
+ leaves.instanceMatrix.needsUpdate=true;leaves.instanceColor.needsUpdate=true
+ if(dates){const dm=new THREE.InstancedMesh(new THREE.SphereGeometry(0.17*sc,8,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.45}),5*48);dm.castShadow=true;farm.add(dm);let di=0
+  for(let b=0;b<5;b++){const a=b*1.26+0.4,c=V(x+Math.cos(a)*1.9*sc,h-2.4*sc,z+Math.sin(a)*1.9*sc)
+   tube([[x+Math.cos(a)*0.7,h-0.2,z+Math.sin(a)*0.7],[x+Math.cos(a)*1.7*sc,h-0.6,z+Math.sin(a)*1.7*sc],[c.x,c.y+0.6,c.z]],0.07,M(0xc79a3a,.7))
+   for(let k=0;k<48;k++){const hh=rnd()*2.2*sc,rr=(0.25+0.75*(1-hh/(2.4*sc)))*0.85*sc*Math.sqrt(rnd()),aa=rnd()*7;mtx.makeTranslation(c.x+Math.cos(aa)*rr,c.y-hh+0.5,c.z+Math.sin(aa)*rr);dm.setMatrixAt(di,mtx);dm.setColorAt(di,col.set(['#b5651d','#8b3a0e','#c98a32','#a24c17'][k%4]));di++}}
+  dm.instanceMatrix.needsUpdate=true;dm.instanceColor.needsUpdate=true}
+}
+palm(-3,4,24,1,true);palm(9,-7,19,0.85,false);palm(-11,-8,21,0.9,false)
+
+// moving water (blue) and salt (white)
+const parts=[],dummy=new THREE.Object3D()
+function stream(paths,count,speed,color,size){
+ const m=new THREE.InstancedMesh(new THREE.SphereGeometry(size,10,8),new THREE.MeshBasicMaterial({color,toneMapped:false}),count);m.frustumCulled=false;farm.add(m)
+ parts.push({m,curves:paths.map(p=>new THREE.CatmullRomCurve3(p.map(a=>V(...a)))),count,speed,ph:[...Array(count)].map((_,i)=>(i*0.618034+rnd()*0.05)%1)})
+}
+const ZF=10.12
+stream([[[12,-12.4,ZF],[12,-6,ZF],[12,-0.1,ZF],[12,0.7,9.7]]],14,0.09,0x6fb8ff,0.17)
+const ARC=[];for(let d=30;d<=90;d+=6){const a=d*PI/180;ARC.push([-3+5*Math.cos(a),0.3,4+5*Math.sin(a)])}
+stream([[[11.45,1.15,8.85],[10.9,0.3,8.85],[6,0.3,8.85],[3,0.3,7.5],[1.33,0.3,6.5],...ARC.slice(1)]],24,0.06,0x6fb8ff,0.14)
+const UP=[];for(let k=0;k<10;k++){const a=PI*(0.08+0.84*k/9);UP.push([[-3,-0.05,ZF],[-3+Math.cos(a)*1.6,-1-Math.sin(a)*1.7,ZF],[-3+Math.cos(a)*3.7,-1.6-Math.sin(a)*3.9,ZF]])}
+stream(UP,34,0.16,0x6fb8ff,0.12)
+const DOWN=[[[-3,-.05,ZF],[-4.2,-3,ZF],[-4.6,-6,ZF],[-4.4,-9.3,ZF]],[[-3,-.05,ZF],[-1.6,-3.2,ZF],[-1.3,-6.4,ZF],[-1.5,-9.3,ZF]],[[-3,-.05,ZF],[-5.2,-2.6,ZF],[-5.9,-5.6,ZF],[-6,-9.3,ZF]],[[-3,-.05,ZF],[-.9,-2.8,ZF],[-.4,-6,ZF],[-.3,-9.3,ZF]]]
+const TOCUP=[[[-3,-.05,ZF],[-3.3,-2.5,ZF],[-3.1,-4.3,ZF],[-3,-5.4,ZF]],[[-3,-.05,ZF],[-2.6,-2.6,ZF],[-2.9,-4.4,ZF],[-3,-5.5,ZF]]]
+stream([...DOWN,...TOCUP],20,0.09,0x6fb8ff,0.12)
+stream(DOWN,12,0.07,0xffffff,0.09)
+function updateStreams(t){for(const st of parts){for(let i=0;i<st.count;i++){const c=st.curves[i%st.curves.length],s=(st.ph[i]+t*st.speed)%1;c.getPointAt(s,dummy.position);dummy.scale.setScalar(Math.max(0.001,Math.min(1,s/0.06,(1-s)/0.15)));dummy.updateMatrix();st.m.setMatrixAt(i,dummy.matrix)}st.m.instanceMatrix.needsUpdate=true}}
+let flowOn=true
+function flow(on){flowOn=on;$('bFlow').classList.toggle('on',on);parts.forEach(p=>p.m.visible=on)}
+
+/* =========================== LABELS =========================== */
+const LABS={}
+function lab(key,html,par,pos,v,def=true,need,wide){const d=document.createElement('div');d.className=wide?'lab w':'lab';d.innerHTML=html;const o=new CSS2DObject(d);o.position.copy(pos);par.add(o);LABS[key]={d,v,def,need}}
+lab('in','<b>IN</b> funnel: water from the dripper',meter,V(-3.4,5.0,3.6),'meter')
+lab('out','<b>OUT</b> funnel: water from the buried cup',meter,V(3.6,5.0,3.6),'meter')
+lab('cover','<b>Flip cover</b>: a splash guard when open',pivot,V(0,0.7,6.6),'meter')
+lab('spout','Extra water runs out of the <b>spouts</b>',meter,V(0,1.3,9.7),'meter')
+lab('button','<b>One button</b>, in the middle',meter,V(0,5.0,-0.8),'meter')
+lab('screen','<b>Round screen</b>: one clear answer',meter,V(0,6.7,-5.6),'meter')
+lab('camera','<b>Camera</b> underneath reads the palm\'s QR tag',meter,V(4.4,0.5,-5.0),'meter')
+lab('phone','<b>Phone app</b>: the AI says what to do, by voice',phone,V(0,1.6,-8.8),'meter',true,()=>phone.visible)
+lab('fAqu','Salty <b>groundwater</b> (the aquifer), far below',farm,V(-5,-11.5,10.3),'farm')
+lab('fWell','<b>Well and pump</b>: the farm\'s only water',farm,V(13.6,3.6,8.85),'farm')
+lab('fPipe','<b>Drip line</b> to every palm',farm,V(6,1.0,8.85),'farm',false)
+lab('fIn','<b>IN</b>: catch water from the dripper',farm,V(-5.6,2.0,9.0),'farm')
+lab('fTube','<b>OUT</b>: pull water up the thin tube',farm,V(0.6,3.4,9.85),'farm')
+lab('fCup','<b>Buried cup</b>, about 1 m deep: catches the water that got past the roots',farm,V(1.9,-5.5,10.3),'farm',true,null,true)
+lab('fRoots','<b>Roots</b> take the water; the salt stays behind',farm,V(-9.2,-1.6,10.3),'farm',false,null,true)
+lab('fDown','Water that passes the roots carries the <b>salt</b> down',farm,V(3.2,-7.2,10.3),'farm',false,null,true)
+lab('fSalt','White <b>salt crust</b> on the sand',farm,V(3.4,0.5,5.8),'farm',false)
+lab('fPalm','<b>Date palm</b>',farm,V(-3,27,4),'farm',false)
+let labelsOn=!small,view='meter'
+function showLabels(keys){Object.entries(LABS).forEach(([k,l])=>{const on=l.v===view&&(keys?keys.includes(k):labelsOn&&l.def&&(!l.need||l.need()));l.d.classList.toggle('off',!on)})}
+$('bLab').classList.toggle('on',labelsOn)
+
+/* =========================== VIEWS, ANIMATION =========================== */
+const VIEWS={
+ meter:{home:{p:small?V(22,20,28):V(17.5,14.5,20.5),t:V(0,2.6,0.3)},min:8,max:60,sun:[9,20,11],ext:22,far:70,gy:0},
+ farm:{home:{p:small?V(66,24,96):V(52,17,78),t:V(0,9.5,0)},min:10,max:160,sun:[38,70,48],ext:42,far:220,gy:-12.65}}
+const story=()=>document.body.classList.contains('story')
+function setView(v,home=true){
+ view=v;meter.visible=v==='meter';farm.visible=v==='farm';const c=VIEWS[v]
+ controls.minDistance=c.min;controls.maxDistance=c.max;sun.position.set(...c.sun)
+ Object.assign(sun.shadow.camera,{left:-c.ext,right:c.ext,top:c.ext,bottom:-c.ext,near:1,far:c.far});sun.shadow.camera.updateProjectionMatrix();ground.position.y=c.gy
+ $('vMeter').classList.toggle('on',v==='meter');$('vFarm').classList.toggle('on',v==='farm')
+ $('gMeter').style.display=v==='meter'?'contents':'none';$('gFarm').style.display=v==='farm'?'contents':'none'
+ $('answers').style.display=(v==='meter'&&S.ans>=0&&!story())?'flex':'none';placeAnswers();showLabels()
+ if(home)flyTo(c.home.p,c.home.t)
+}
 const anims=[];const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2
 function anim(dur,fn){return new Promise(res=>anims.push({t0:performance.now(),dur,fn,res}))}
 const wait=ms=>new Promise(r=>setTimeout(r,ms))
@@ -195,61 +360,70 @@ async function read(i=0){
  if(S.busy)return;S.busy=true;stopSpin()
  if(!S.in)await pour('in');if(!S.out)await pour('out')
  if(S.open)await setCover(false)
- await anim(260,p=>{btn.position.y=0.16-0.12*Math.sin(p*Math.PI)})
+ await anim(260,p=>{btn.position.y=0.16-0.12*Math.sin(p*PI)})
  screen('read');await wait(1300);showAnswer(i);S.busy=false
 }
 function placeAnswers(){$('answers').style.bottom=($('bar').offsetHeight+36)+'px'}
-function showAnswer(i){S.ans=i;screen('ans',i);$('answers').style.display=document.body.classList.contains('story')?'none':'flex';placeAnswers();document.querySelectorAll('#answers button').forEach(b=>b.classList.toggle('on',+b.dataset.a===i))}
+function showAnswer(i){S.ans=i;screen('ans',i);$('answers').style.display=(story()||view!=='meter')?'none':'flex';placeAnswers();document.querySelectorAll('#answers button').forEach(b=>b.classList.toggle('on',+b.dataset.a===i))}
 function reset(){S.in=S.out=false;S.ans=-1;Object.values(wet).forEach(w=>{setLevel(w,0);w.cup.visible=w.stream.visible=w.drop.visible=false});setCover(false);screen('idle');$('answers').style.display='none'}
 function stopSpin(){controls.autoRotate=false;$('bSpin').classList.remove('on')}
+function showPhone(on){phone.visible=on;$('bPhone').classList.toggle('on',on);if(!story())showLabels()}
+let fly=null
+function flyTo(p,t,dur=1500){fly={p0:camera.position.clone(),t0:controls.target.clone(),p,t,s:performance.now(),dur}}
 
+$('vMeter').onclick=()=>{stopSpin();setView('meter')}
+$('vFarm').onclick=()=>{stopSpin();setView('farm')}
 $('bCover').onclick=()=>{stopSpin();setCover(!S.open)}
 $('bIn').onclick=()=>{stopSpin();pour('in')}
 $('bOut').onclick=()=>{stopSpin();pour('out')}
 $('bRead').onclick=()=>read(S.ans<0?0:S.ans)
+$('bPhone').onclick=()=>{stopSpin();const on=!phone.visible;showPhone(on);on?flyTo(V(2,26,24),V(-5.5,1,1)):flyTo(VIEWS.meter.home.p,VIEWS.meter.home.t)}
+$('bFlow').onclick=()=>flow(!flowOn)
 $('bLab').onclick=()=>{labelsOn=!labelsOn;$('bLab').classList.toggle('on',labelsOn);showLabels()}
 $('bSpin').onclick=()=>{controls.autoRotate=!controls.autoRotate;$('bSpin').classList.toggle('on',controls.autoRotate)}
-$('bReset').onclick=()=>{reset();flyTo(HOME.p,HOME.t)}
+$('bReset').onclick=()=>{if(view==='meter'){reset();showPhone(false)}else flow(true);const h=VIEWS[view].home;flyTo(h.p,h.t)}
 document.querySelectorAll('#answers button').forEach(b=>b.onclick=()=>showAnswer(+b.dataset.a))
 renderer.domElement.addEventListener('pointerdown',stopSpin)
 
-// camera moves
-let fly=null
-function flyTo(p,t,dur=1400){fly={p0:camera.position.clone(),t0:controls.target.clone(),p,t,s:performance.now(),dur}}
-
-// story
+/* =========================== THE STORY =========================== */
 let cycle=null
 const STEPS=[
- {h:'The problem',p:'Liwa\'s date palms are watered with salty groundwater. Every watering adds salt, so farms use extra water to wash it below the roots: about 57,000 m³ per hectare a year, almost twice the Environment Agency\'s ceiling. Yet the soil around the roots stays salty, and no farm can tell whether the water is doing its job.',cam:[16,12,18],tgt:[0,2.6,0.3],show:[],go:()=>reset()},
- {h:'Two samples, once a week',p:'IN is the water coming out of the dripper. OUT is the water that drained below the roots, caught by a small cup buried about 1 m deep, with a thin tube up to the surface. The cup has no electronics.',cam:[10,11,13],tgt:[0,3.6,2.6],show:['in','out','cover'],go:()=>setCover(true)},
- {h:'Pour them in',p:'Open the flip cover and pour each sample into its own funnel, from a cup, a syringe or a bottle: blue for IN, amber for OUT. Extra water runs out of the spouts, away from the electronics.',cam:[9.5,9,15],tgt:[0,3,3.2],show:['in','out','spout'],go:async()=>{await pour('in');await pour('out')}},
- {h:'Close the cover, press the button',p:'Close the cover, then press the one button in the middle, under your thumb: simple enough for any age. Seep measures the salt in both samples and corrects for temperature. The camera underneath reads the palm\'s QR tag, so each reading is saved for the right palm.',cam:[7.5,10,6.5],tgt:[0,4,-1.6],show:['button','camera'],go:()=>read(0)},
- {h:'One clear answer',p:'Seep works out the leaching fraction, LF = salt in ÷ salt out: the share of the water that carried salt below the roots. It compares LF with what the palm needs for that water (the FAO leaching requirement). Here LF is 0.41 and the palm needs 0.22, so this farm can water about 24 % less. On a Liwa South farm, which applies about 57,000 m³ per hectare a year, that is about 13,600 m³ saved per hectare every year. (Example values.)',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:()=>read(0)},
- {h:'Five possible answers',p:'Water less, save X % · OK, keep going · Water more · Water too salty: blend or treat · No drainage reached the cup. The answer is worked out on the meter by fixed rules, so it is the same every time.',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:async()=>{await read(0);let i=0;cycle=setInterval(()=>{i=(i+1)%5;screen('ans',i)},1700)}},
- {h:'Around the meter',p:'A free satellite map shows which palms to check first, and every reading tells the map whether it was right. In the phone app, AI analysis looks at each palm\'s history, the salt-crust photo and the map, and explains the trends by voice in Arabic, Urdu and English; a weekly card goes to the pump worker by WhatsApp. The AI never changes the measured answer.',cam:[15,12,17.5],tgt:[0,2.6,0.3],show:[],go:()=>{controls.autoRotate=true}}]
+ {v:'farm',h:'The problem',p:'Liwa\'s date palms are watered with salty groundwater. Every watering leaves salt in the soil, so farms use extra water to wash it below the roots: about 57,000 m³ per hectare a year, almost twice the Environment Agency\'s ceiling. Yet the soil around the roots stays salty, and no farm can tell whether the water is doing its job.',cam:[54,12,84],tgt:[0,4,0],show:['fPalm','fWell','fAqu'],go:()=>{reset();flow(true)}},
+ {v:'farm',h:'Where the water comes from',p:'The farm pumps it from the aquifer, the groundwater under the sand. In Liwa this water is salty, up to about 22 dS/m, and its level is falling. A drip line carries it to every palm.',cam:[38,2,48],tgt:[7,-7,6],show:['fAqu','fWell','fPipe'],go:()=>flow(true)},
+ {v:'farm',h:'Where the water goes',p:'The palm takes up the water and leaves the salt behind in the soil. Only the water that drains past the roots carries salt away. Too little, and salt builds up around the roots and the yield falls. Too much, and water from the aquifer is wasted.',cam:[4,-1,41],tgt:[-3,-6,9],show:['fRoots','fDown','fSalt'],go:()=>flow(true)},
+ {v:'farm',h:'Two samples, once a week',p:'IN: catch a little water straight from the dripper. OUT: a small cup buried about 1 m under the same dripper catches the water that got past the roots; pull it up the thin tube with a syringe. Nothing in the ground needs power.',cam:[7,4,33],tgt:[-3,-4,9],show:['fIn','fTube','fCup'],go:()=>flow(true)},
+ {v:'meter',h:'Pour them in',p:'Open the flip cover and pour each sample into its own funnel, from a cup, a syringe or a bottle: blue for IN, amber for OUT. Extra water runs out of the spouts, away from the electronics.',cam:[9.5,9,15],tgt:[0,3,3.2],show:['in','out','spout'],go:async()=>{if(S.in&&S.out)return;await pour('in');await pour('out')}},
+ {v:'meter',h:'Close the cover, press the button',p:'Close the cover, then press the one button in the middle, under your thumb. Seep measures the salt in both samples and corrects for temperature. The camera underneath reads the palm\'s QR tag, so each reading is saved for the right palm.',cam:[7.5,10,6.5],tgt:[0,4,-1.6],show:['button','camera'],go:()=>read(0)},
+ {v:'meter',h:'One clear answer',p:'Seep works out the leaching fraction, LF = salt in ÷ salt out: the share of the water that carried salt below the roots. It compares LF with what the palm needs for that water (the FAO leaching requirement). Here LF is 0.41 and the palm needs 0.22, so this farm can water about 24 % less. On a Liwa South farm, which applies about 57,000 m³ per hectare a year, that is about 13,600 m³ saved per hectare every year. (Example values.)',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:()=>read(0)},
+ {v:'meter',h:'Five possible answers',p:'Water less, save X % · OK, keep going · Water more · Water too salty: blend or treat · No drainage reached the cup. The answer is worked out on the meter by fixed rules, so it is the same every time.',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:async()=>{await read(0);let i=0;cycle=setInterval(()=>{i=(i+1)%5;screen('ans',i)},1700)}},
+ {v:'meter',phone:true,h:'Anyone can use it, and the AI says what to do',p:'There is nothing to set up and no numbers to work out, so anyone, of any age, can take a reading. The phone app\'s AI then looks at each palm\'s history, the salt-crust photo and the farm map, and says what to do next, by voice in Arabic, Urdu or English. A free satellite map shows which palms to check first. The AI explains; it never changes the measured answer.',cam:[2,31,31],tgt:[-5.5,-1.5,4.5],show:['phone','screen'],go:()=>read(0)}]
 let step=0
 STEPS.forEach((_,k)=>{const d=document.createElement('span');d.onclick=()=>go(k);$('dots').appendChild(d)})
 function go(k){
  if(cycle){clearInterval(cycle);cycle=null}
  step=Math.max(0,Math.min(STEPS.length-1,k));const s=STEPS[step]
  controls.autoRotate=false
+ if(view!==s.v)setView(s.v,false)
+ showPhone(!!s.phone)
  $('capN').textContent=`STEP ${step+1} OF ${STEPS.length}`;$('capH').textContent=s.h;$('capP').textContent=s.p
  $('cBack').disabled=step===0;$('cNext').textContent=step===STEPS.length-1?'Finish':'Next'
  document.querySelectorAll('#dots span').forEach((d,j)=>d.classList.toggle('on',j===step))
  showLabels(s.show);flyTo(V(...s.cam),V(...s.tgt));s.go()
 }
 function startStory(){document.body.classList.add('story');$('answers').style.display='none';go(0)}
-function endStory(){if(cycle){clearInterval(cycle);cycle=null}document.body.classList.remove('story');showLabels();flyTo(HOME.p,HOME.t);if(S.ans>=0)showAnswer(S.ans)}
+function endStory(){if(cycle){clearInterval(cycle);cycle=null}document.body.classList.remove('story');showLabels();const h=VIEWS[view].home;phone.visible?flyTo(V(2,26,24),V(-5.5,1,1)):flyTo(h.p,h.t);if(S.ans>=0&&view==='meter')showAnswer(S.ans)}
 $('play').onclick=startStory
 $('cNext').onclick=()=>step===STEPS.length-1?endStory():go(step+1)
 $('cBack').onclick=()=>go(step-1)
 $('cExit').onclick=endStory
-addEventListener('keydown',e=>{if(!document.body.classList.contains('story'))return;if(e.key==='ArrowRight')$('cNext').click();if(e.key==='ArrowLeft')go(step-1);if(e.key==='Escape')endStory()})
+addEventListener('keydown',e=>{if(!story())return;if(e.key==='ArrowRight')$('cNext').click();if(e.key==='ArrowLeft')go(step-1);if(e.key==='Escape')endStory()})
 
+setView('meter',false);camera.position.copy(VIEWS.meter.home.p);controls.target.copy(VIEWS.meter.home.t)
 addEventListener('resize',()=>{placeAnswers();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);labelR.setSize(innerWidth,innerHeight)})
 renderer.setAnimationLoop(now=>{
  for(let j=anims.length-1;j>=0;j--){const a=anims[j],p=Math.min(1,(now-a.t0)/a.dur);a.fn(p);if(p>=1){anims.splice(j,1);a.res()}}
  coverA+=(coverT-coverA)*0.12;pivot.rotation.x=coverA
+ if(farm.visible&&flowOn)updateStreams(now/1000)
  if(fly){const p=Math.min(1,(now-fly.s)/fly.dur),e=ease(p);camera.position.lerpVectors(fly.p0,fly.p,e);controls.target.lerpVectors(fly.t0,fly.t,e);if(p>=1)fly=null}
  controls.update();renderer.render(scene,camera);labelR.render(scene,camera)
 })
