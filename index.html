@@ -316,8 +316,8 @@ lab('phone','<b>Phone app</b>: the AI says what to do, by voice',phone,V(0,1.6,-
 lab('fAqu','Salty <b>groundwater</b> (the aquifer), far below',farm,V(-5,-11.5,10.3),'farm')
 lab('fWell','<b>Well and pump</b>: the farm\'s only water',farm,V(13.6,3.6,8.85),'farm')
 lab('fPipe','<b>Drip line</b> to every palm',farm,V(6,1.0,8.85),'farm',false)
-lab('fIn','<b>IN</b>: catch water from the dripper',farm,V(-5.6,2.0,9.0),'farm')
-lab('fTube','<b>OUT</b>: pull water up the thin tube',farm,V(0.6,3.4,9.85),'farm')
+lab('fIn','<b>IN</b>: catch water from the dripper',farm,V(-5.6,2.0,9.0),'farm',false)
+lab('fTube','<b>OUT</b>: pull water up the thin tube',farm,V(0.6,3.4,9.85),'farm',false)
 lab('fCup','<b>Buried cup</b>, about 1 m deep: catches the water that got past the roots',farm,V(1.9,-5.5,10.3),'farm',true,null,true)
 lab('fRoots','<b>Roots</b> take the water; the salt stays behind',farm,V(-9.2,-1.6,10.3),'farm',false,null,true)
 lab('fDown','Water that passes the roots carries the <b>salt</b> down',farm,V(3.2,-7.2,10.3),'farm',false,null,true)
@@ -330,7 +330,7 @@ $('bLab').classList.toggle('on',labelsOn)
 /* =========================== VIEWS, ANIMATION =========================== */
 const VIEWS={
  meter:{home:{p:small?V(22,20,28):V(17.5,14.5,20.5),t:V(0,2.6,0.3)},min:8,max:60,sun:[9,20,11],ext:22,far:70,gy:0},
- farm:{home:{p:small?V(66,24,96):V(52,17,78),t:V(0,9.5,0)},min:10,max:160,sun:[38,70,48],ext:42,far:220,gy:-12.65}}
+ farm:{home:{p:small?V(66,22,98):V(54,13,82),t:V(0,5.5,0)},min:10,max:160,sun:[38,70,48],ext:42,far:220,gy:-12.65}}
 const story=()=>document.body.classList.contains('story')
 function setView(v,home=true){
  view=v;meter.visible=v==='meter';farm.visible=v==='farm';const c=VIEWS[v]
