@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seep · the meter in 3D</title>
+<meta name="description" content="Seep: a handheld meter that tells Liwa date-palm farms whether each irrigation washes the salt below the roots, or just wastes water.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;color:#f1f4ef}
+body{background:radial-gradient(ellipse at 55% 45%,#3d4a43 0%,#1b231f 58%,#0b0f0d 100%)}
+#stage{position:fixed;inset:0}.labels{position:absolute;inset:0;pointer-events:none}
+.hud{position:fixed;left:32px;top:26px;max-width:440px}
+.tag{font-size:13px;color:#9fb3a8;letter-spacing:.3px}
+.hud h1{font-size:46px;margin:4px 0 0;letter-spacing:-1px;font-weight:700}
+.hud p{margin:6px 0 16px;font-size:18px;color:#c9d3cc;line-height:1.45}
+#play{border:0;border-radius:40px;padding:13px 24px 13px 18px;font:inherit;font-size:17px;font-weight:600;background:#5DCAA5;color:#0b2a20;cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+#play:hover{background:#7fdcbc}#play i{width:0;height:0;border-left:12px solid #0b2a20;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.hint{position:fixed;right:28px;top:30px;font-size:13px;color:#9aa69f;text-align:right;line-height:1.6}.hint a{color:#5DCAA5}
+.bar{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(20,26,23,.78);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:7px 9px;backdrop-filter:blur(6px);flex-wrap:wrap;justify-content:center;max-width:94vw}
+.bar button,.answers button{border:0;border-radius:30px;padding:9px 16px;font:inherit;font-size:15px;background:transparent;color:#dfe6e1;cursor:pointer}
+.bar button:hover,.answers button:hover{background:rgba(255,255,255,.08)}
+.bar button.on{background:#2E6B3A;color:#fff}.bar button.pri{background:#5DCAA5;color:#0b2a20;font-weight:600}
+.sep{width:1px;height:24px;background:rgba(255,255,255,.15)}
+.answers{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);display:none;gap:4px;align-items:center;background:rgba(20,26,23,.7);border:1px solid rgba(255,255,255,.1);border-radius:30px;padding:5px 8px;flex-wrap:wrap;justify-content:center;max-width:94vw}
+.answers span{font-size:13px;color:#9aa69f;padding:0 6px}.answers button{font-size:14px;padding:7px 12px}.answers button.on{background:#2E6B3A;color:#fff}
+.lab{background:rgba(255,255,255,.93);color:#1d2a22;font-size:13px;padding:5px 11px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:opacity .3s}.lab b{color:#2E6B3A}
+.lab.off{opacity:0}
+#cap{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(660px,92vw);background:rgba(250,250,247,.97);color:#1d2a22;border-radius:18px;padding:18px 22px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#cap .n{font-size:13px;color:#2E6B3A;font-weight:600;letter-spacing:.5px}#cap h2{margin:4px 0 6px;font-size:21px}#cap p{margin:0;font-size:16px;color:#4b5850;line-height:1.5}
+#cap .row{display:flex;align-items:center;gap:8px;margin-top:12px}#dots{display:flex;gap:6px;flex:1}#dots span{width:8px;height:8px;border-radius:50%;background:#d3d1c7;cursor:pointer}#dots span.on{background:#2E6B3A}
+#cap button{border:1px solid #d3d1c7;background:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}#cap button.pri{background:#2E6B3A;color:#fff;border-color:#2E6B3A}
+.foot{position:fixed;left:32px;bottom:30px;font-size:12px;color:#7f8b84;max-width:260px;line-height:1.5}
+#err{display:none;position:fixed;inset:0;place-items:center;text-align:center;font-size:18px;color:#c9d3cc;padding:20px}
+body.story .bar,body.story .hint,body.story .hud,body.story .answers,body.story .foot{display:none!important}body.story #cap{display:block}
+@media(max-width:900px){.foot{display:none}}
+@media(max-width:700px){.hud{left:18px;top:16px;right:18px}.hud h1{font-size:34px}.hud p{font-size:15px;margin-bottom:10px}.hint{display:none}.bar button{padding:8px 11px;font-size:14px}.answers{bottom:118px}}
+</style></head><body>
+<div id="stage"></div>
+<header class="hud">
+ <div class="tag">Tatweer Hackathon · Track 1: Environment · Liwa, Al Dhafra</div>
+ <h1>Seep</h1>
+ <p>Is the salt leaving your palms? Pour two samples, press one button, get one clear answer.</p>
+ <button id="play"><i></i>Play the story</button>
+</header>
+<div class="hint">Drag to turn · scroll or pinch to zoom<br><a href="https://github.com/Firaol-Tes/seep">About the project</a></div>
+<div class="answers" id="answers"><span>The five answers:</span><button data-a="0">Water less</button><button data-a="1">OK, keep going</button><button data-a="2">Water more</button><button data-a="3">Too salty</button><button data-a="4">Cup empty</button></div>
+<nav class="bar" id="bar" aria-label="Try the meter">
+ <button id="bCover">Open cover</button><button id="bIn">Pour IN</button><button id="bOut">Pour OUT</button><button id="bRead" class="pri">Press the button</button>
+ <span class="sep"></span><button id="bLab" class="on">Labels</button><button id="bSpin" class="on">Spin</button><button id="bReset">Reset</button>
+</nav>
+<div class="foot">This page shows the outside of the meter. Screen values are examples, not measurements.</div>
+<div id="cap" role="dialog" aria-label="Story"><div class="n" id="capN"></div><h2 id="capH"></h2><p id="capP"></p>
+ <div class="row"><div id="dots"></div><button id="cBack">Back</button><button id="cNext" class="pri">Next</button><button id="cExit">Close</button></div></div>
+<div id="err">The 3D view needs WebGL and an internet connection to load.<br>Please open this page in Chrome, Edge or Safari while online.</div>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script>setTimeout(()=>{if(!window.__ok)document.getElementById('err').style.display='grid'},8000)</script>
+<script type="module">
+import * as THREE from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js'
+window.__ok=true
+const $=id=>document.getElementById(id), V=(x,y,z)=>new THREE.Vector3(x,y,z), small=innerWidth<700
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight)
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap
+$('stage').appendChild(renderer.domElement)
+const labelR=new CSS2DRenderer();labelR.setSize(innerWidth,innerHeight);labelR.domElement.className='labels';$('stage').appendChild(labelR.domElement)
+
+const scene=new THREE.Scene()
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,0.1,200)
+const HOME={p:small?V(22,20,28):V(17.5,14.5,20.5),t:V(0,2.6,0.3)}
+camera.position.copy(HOME.p)
+const controls=new OrbitControls(camera,renderer.domElement)
+controls.target.copy(HOME.t);controls.enableDamping=true;controls.minDistance=8;controls.maxDistance=48;controls.maxPolarAngle=Math.PI*0.6
+controls.autoRotate=true;controls.autoRotateSpeed=0.7
+
+const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(9,20,11);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
+Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:60});sun.shadow.radius=6;sun.shadow.bias=-0.0004
+scene.add(sun,new THREE.HemisphereLight(0xdfeee6,0x2a302c,0.55))
+const ground=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.ShadowMaterial({opacity:0.3}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground)
+
+const M=(c,r=0.5,m=0,extra={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...extra})
+const BLUE=0x378ADD,AMBER=0xEF9F27,WIN=0x85B7EB,WOUT=0xF5C47A
+const mTop=M(0xF3F1EA,0.42),mBot=M(0xD8D4C7,0.6),mGreen=M(0x2E6B3A,0.36),mDark=M(0x1b201d,0.45),mGrey=M(0x9aa19c,0.35,0.4)
+const meter=new THREE.Group();scene.add(meter)
+function mesh(g,m,x=0,y=0,z=0,par=meter){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o}
+
+// body: 170 x 75 x 40 mm (1 unit = 10 mm), long side along z; wet end at +z, the screen's end at -z
+mesh(new RoundedBoxGeometry(7.5,2.1,17,5,0.55),mBot,0,1.05,0)
+mesh(new RoundedBoxGeometry(7.46,2.0,16.96,5,0.55),mTop,0,3.0,0)
+mesh(new RoundedBoxGeometry(6.6,0.05,6.9,2,0.02),M(0xE2DED2,0.65),0,4.0,4.35)
+
+// two pour funnels (IN blue, OUT amber), each with its own spout at the end face
+const wet={}
+function funnel(key,x,col,wcol){
+ const g=new THREE.Group();g.position.set(x,4.0,2.4);meter.add(g)
+ const rim=mesh(new THREE.TorusGeometry(1.3,0.11,16,64),M(col,0.35),0,0.05,0,g);rim.rotation.x=Math.PI/2
+ mesh(new THREE.CylinderGeometry(1.28,0.42,1.6,48,1,true),M(0x2b3330,0.75,0,{side:THREE.DoubleSide}),0,-0.8,0,g)
+ const water=mesh(new THREE.CircleGeometry(1,48),M(wcol,0.08,0,{transparent:true,opacity:0.93}),0,-1.4,0,g);water.rotation.x=-Math.PI/2;water.visible=false
+ const sp=mesh(new THREE.CylinderGeometry(0.2,0.25,0.6,24),M(col,0.4),x,1.25,8.62);sp.rotation.x=Math.PI/2
+ const drop=mesh(new THREE.SphereGeometry(0.11,16,12),M(wcol,0.1,0,{transparent:true,opacity:0.9}),x,1.2,8.95);drop.visible=false
+ const cup=new THREE.Group();cup.position.set(x+(x<0?-0.9:0.9),8.1,2.4);cup.rotation.z=x<0?-1.05:1.05;cup.visible=false;meter.add(cup)
+ mesh(new THREE.CylinderGeometry(0.62,0.5,1.3,32,1,true),M(col,0.25,0,{transparent:true,opacity:0.55,side:THREE.DoubleSide}),0,0,0,cup)
+ const stream=mesh(new THREE.CylinderGeometry(0.08,0.12,1,12),M(wcol,0.05,0,{transparent:true,opacity:0.85}),x,6,2.4);stream.visible=false
+ wet[key]={g,water,drop,cup,stream,x,level:0}
+}
+funnel('in',-1.9,BLUE,WIN);funnel('out',1.9,AMBER,WOUT)
+const coneR=y=>0.42+(1.28-0.42)*(y+1.6)/1.6
+function setLevel(w,f){w.level=f;w.water.visible=f>0.01;const y=-1.45+1.15*f;w.water.position.y=y;w.water.scale.setScalar(coneR(y))}
+
+// flip cover, hinged at the wall in the middle: open, it stands up as a splash guard
+const pivot=new THREE.Group();pivot.position.set(0,4.14,0.7);meter.add(pivot)
+mesh(new RoundedBoxGeometry(7.0,0.32,7.55,4,0.14),mGreen,0,0.16,3.78,pivot)
+const hinge=mesh(new THREE.CylinderGeometry(0.17,0.17,6.6,20),M(0x24572f,0.4),0,4.14,0.7);hinge.rotation.z=Math.PI/2
+function textPlane(lines,w,h,par,pos,opts={}){
+ const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const x=c.getContext('2d')
+ lines.forEach(l=>{x.font=l.f;x.fillStyle=l.c;x.textAlign=l.a||'center';x.textBaseline='middle';x.fillText(l.t,l.x*c.width,l.y*c.height)})
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,...opts}));p.rotation.x=-Math.PI/2;p.position.copy(pos);par.add(p);return p
+}
+textPlane([{t:'IN',x:.25,y:.5,f:'600 150px system-ui,Segoe UI,sans-serif',c:'#9fd6ff'},{t:'OUT',x:.75,y:.5,f:'600 150px system-ui,Segoe UI,sans-serif',c:'#ffc978'}],6.4,2.2,pivot,V(0,0.33,1.75))
+textPlane([{t:'Seep',x:.5,y:.5,f:'600 300px system-ui,Segoe UI,sans-serif',c:'#2E6B3A'}],2.6,0.85,meter,V(0,4.006,-7.75))
+
+// one button in the middle
+const btnG=new THREE.Group();btnG.position.set(0,4.0,-0.8);meter.add(btnG)
+mesh(new THREE.TorusGeometry(0.8,0.07,12,48),mGrey,0,0.02,0,btnG).rotation.x=Math.PI/2
+const btn=mesh(new THREE.CylinderGeometry(0.62,0.64,0.32,40),mGreen,0,0.16,0,btnG)
+
+// round screen at the top end, tilted 15 degrees toward the user
+const pod=new THREE.Group();pod.position.set(0,4.0,-5.0);pod.rotation.x=THREE.MathUtils.degToRad(15);meter.add(pod)
+mesh(new THREE.CylinderGeometry(2.2,2.32,0.9,64),mGreen,0,0.15,0,pod)
+mesh(new THREE.CylinderGeometry(1.95,1.95,0.06,64),mDark,0,0.61,0,pod)
+const cv=document.createElement('canvas');cv.width=cv.height=512;const cx=cv.getContext('2d')
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8
+const glass=new THREE.Mesh(new THREE.CircleGeometry(1.8,64),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));glass.rotation.x=-Math.PI/2;glass.position.y=0.65;pod.add(glass)
+mesh(new THREE.RingGeometry(1.8,1.95,64),M(0x0d1512,0.2,0.2),0,0.651,0,pod).rotation.x=-Math.PI/2
+
+// USB-C at the top end, camera window underneath
+mesh(new RoundedBoxGeometry(1.0,0.36,0.2,2,0.08),mDark,0,1.6,-8.5)
+mesh(new THREE.CylinderGeometry(0.45,0.45,0.05,32),mDark,0,-0.02,-5.0)
+
+// screen
+const ANS=[
+ {big:'LF 0.41',sub:'needs 0.22',say:['Water less','save 24 %'],col:'#5DCAA5'},
+ {big:'LF 0.24',sub:'needs 0.22',say:['OK,','keep going'],col:'#9FE1CB'},
+ {big:'LF 0.12',sub:'needs 0.22',say:['Water more'],col:'#FAC775'},
+ {big:'LF 0.45',sub:'needs 0.46',say:['Water too salty:','blend or treat'],col:'#F09595'},
+ {big:'Cup empty',sub:'no drainage',say:['Deep watering,','check in 2 days'],col:'#85B7EB'}]
+const S={open:false,in:false,out:false,busy:false,ans:-1}
+function T(s,y,size,col,w=600){cx.fillStyle=col;cx.font=`${w} ${size}px system-ui,Segoe UI,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,256,y)}
+function screen(k,i){
+ cx.fillStyle='#0a110e';cx.fillRect(0,0,512,512);cx.strokeStyle='#17352a';cx.lineWidth=12;cx.beginPath();cx.arc(256,256,238,0,7);cx.stroke()
+ if(k==='idle'){T('Seep',205,92,'#ffffff',700);T('Pour IN and OUT,',290,30,'#9FE1CB',500);T('then press the button',330,28,'#8f9b94',400)}
+ if(k==='fill'){T('IN  '+(S.in?'✓':'…'),200,58,S.in?'#85B7EB':'#4d5952');T('OUT  '+(S.out?'✓':'…'),272,58,S.out?'#F5C47A':'#4d5952');T(S.in&&S.out?'Press the button':'Pour both samples',350,30,'#9FE1CB',500)}
+ if(k==='read'){T('Reading…',235,58,'#ffffff');T('salt in · salt out',300,28,'#8f9b94',400)}
+ if(k==='ans'){const a=ANS[i];T(a.big,160,a.big.length>7?70:96,'#ffffff',700);T(a.sub,240,32,'#9FE1CB',500);a.say.forEach((l,j)=>T(l,310+j*48,42,a.col,600))}
+ tex.needsUpdate=true
+}
+screen('idle')
+
+// labels
+const LABS={}
+function lab(key,html,par,pos){const d=document.createElement('div');d.className='lab';d.innerHTML=html;const o=new CSS2DObject(d);o.position.copy(pos);par.add(o);LABS[key]=d}
+lab('in','<b>IN</b> funnel: water from the dripper',meter,V(-3.4,5.0,3.6))
+lab('out','<b>OUT</b> funnel: water from the buried cup',meter,V(3.6,5.0,3.6))
+lab('cover','<b>Flip cover</b>: a splash guard when open',pivot,V(0,0.7,6.6))
+lab('spout','Extra water runs out of the <b>spouts</b>',meter,V(0,1.3,9.7))
+lab('button','<b>One button</b>, in the middle',meter,V(0,5.0,-0.8))
+lab('screen','<b>Round screen</b>: one clear answer',meter,V(0,6.7,-5.6))
+lab('camera','<b>Camera</b> underneath reads the palm\'s QR tag',meter,V(4.4,0.5,-5.0))
+let labelsOn=!small
+function showLabels(keys){Object.entries(LABS).forEach(([k,d])=>d.classList.toggle('off',!(keys?keys.includes(k):labelsOn)))}
+showLabels();$('bLab').classList.toggle('on',labelsOn)
+
+// little animation engine
+const anims=[];const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2
+function anim(dur,fn){return new Promise(res=>anims.push({t0:performance.now(),dur,fn,res}))}
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+let coverA=0,coverT=0
+async function setCover(open){S.open=open;coverT=open?-1.62:0;$('bCover').textContent=open?'Close cover':'Open cover';await wait(650)}
+async function pour(key){
+ const w=wet[key];if(S[key])return
+ if(!S.open)await setCover(true)
+ w.cup.visible=true;w.stream.visible=true
+ await anim(1700,p=>{const top=7.4,bot=4.0-1.45+1.15*p;w.stream.scale.y=top-bot;w.stream.position.y=(top+bot)/2;w.stream.material.opacity=0.85*Math.min(1,p*6,(1-p)*6+0.2);setLevel(w,ease(p)*0.92)})
+ w.cup.visible=false;w.stream.visible=false;S[key]=true;screen('fill')
+ w.drop.visible=true
+ await anim(700,p=>{w.drop.position.y=1.2-1.1*p*p;w.drop.position.z=8.95+0.25*p;w.drop.material.opacity=0.9*(1-p*0.6)})
+ w.drop.visible=false
+}
+async function read(i=0){
+ if(S.busy)return;S.busy=true;stopSpin()
+ if(!S.in)await pour('in');if(!S.out)await pour('out')
+ if(S.open)await setCover(false)
+ await anim(260,p=>{btn.position.y=0.16-0.12*Math.sin(p*Math.PI)})
+ screen('read');await wait(1300);showAnswer(i);S.busy=false
+}
+function placeAnswers(){$('answers').style.bottom=($('bar').offsetHeight+36)+'px'}
+function showAnswer(i){S.ans=i;screen('ans',i);$('answers').style.display=document.body.classList.contains('story')?'none':'flex';placeAnswers();document.querySelectorAll('#answers button').forEach(b=>b.classList.toggle('on',+b.dataset.a===i))}
+function reset(){S.in=S.out=false;S.ans=-1;Object.values(wet).forEach(w=>{setLevel(w,0);w.cup.visible=w.stream.visible=w.drop.visible=false});setCover(false);screen('idle');$('answers').style.display='none'}
+function stopSpin(){controls.autoRotate=false;$('bSpin').classList.remove('on')}
+
+$('bCover').onclick=()=>{stopSpin();setCover(!S.open)}
+$('bIn').onclick=()=>{stopSpin();pour('in')}
+$('bOut').onclick=()=>{stopSpin();pour('out')}
+$('bRead').onclick=()=>read(S.ans<0?0:S.ans)
+$('bLab').onclick=()=>{labelsOn=!labelsOn;$('bLab').classList.toggle('on',labelsOn);showLabels()}
+$('bSpin').onclick=()=>{controls.autoRotate=!controls.autoRotate;$('bSpin').classList.toggle('on',controls.autoRotate)}
+$('bReset').onclick=()=>{reset();flyTo(HOME.p,HOME.t)}
+document.querySelectorAll('#answers button').forEach(b=>b.onclick=()=>showAnswer(+b.dataset.a))
+renderer.domElement.addEventListener('pointerdown',stopSpin)
+
+// camera moves
+let fly=null
+function flyTo(p,t,dur=1400){fly={p0:camera.position.clone(),t0:controls.target.clone(),p,t,s:performance.now(),dur}}
+
+// story
+let cycle=null
+const STEPS=[
+ {h:'The problem',p:'Liwa\'s date palms are watered with salty groundwater. Every watering adds salt, so farms use extra water to wash it below the roots: about 57,000 m³ per hectare a year, almost twice the Environment Agency\'s ceiling. Yet the soil around the roots stays salty, and no farm can tell whether the water is doing its job.',cam:[16,12,18],tgt:[0,2.6,0.3],show:[],go:()=>reset()},
+ {h:'Two samples, once a week',p:'IN is the water coming out of the dripper. OUT is the water that drained below the roots, caught by a small cup buried about 1 m deep, with a thin tube up to the surface. The cup has no electronics.',cam:[10,11,13],tgt:[0,3.6,2.6],show:['in','out','cover'],go:()=>setCover(true)},
+ {h:'Pour them in',p:'Open the flip cover and pour each sample into its own funnel, from a cup, a syringe or a bottle: blue for IN, amber for OUT. Extra water runs out of the spouts, away from the electronics.',cam:[9.5,9,15],tgt:[0,3,3.2],show:['in','out','spout'],go:async()=>{await pour('in');await pour('out')}},
+ {h:'Close the cover, press the button',p:'Close the cover, then press the one button in the middle, under your thumb. Seep measures the salt in both samples and corrects for temperature. The camera underneath reads the palm\'s QR tag, so each reading is saved for the right palm.',cam:[7.5,10,6.5],tgt:[0,4,-1.6],show:['button','camera'],go:()=>read(0)},
+ {h:'One clear answer',p:'Seep works out the leaching fraction, LF = salt in ÷ salt out: the share of the water that carried salt below the roots. It compares LF with what the palm needs for that water (the FAO leaching requirement). Here LF is 0.41 and the palm needs 0.22, so this farm can water about 24 % less. (Example values.)',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:()=>read(0)},
+ {h:'Five possible answers',p:'Water less, save X % · OK, keep going · Water more · Water too salty: blend or treat · No drainage reached the cup. The answer is worked out on the meter by fixed rules, so it is the same every time.',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:async()=>{await read(0);let i=0;cycle=setInterval(()=>{i=(i+1)%5;screen('ans',i)},1700)}},
+ {h:'Around the meter',p:'A free satellite map shows which palms to check first, and every reading tells the map whether it was right. The phone app explains each answer by voice in Arabic, Urdu and English, and sends a weekly card to the pump worker by WhatsApp.',cam:[15,12,17.5],tgt:[0,2.6,0.3],show:[],go:()=>{controls.autoRotate=true}}]
+let step=0
+STEPS.forEach((_,k)=>{const d=document.createElement('span');d.onclick=()=>go(k);$('dots').appendChild(d)})
+function go(k){
+ if(cycle){clearInterval(cycle);cycle=null}
+ step=Math.max(0,Math.min(STEPS.length-1,k));const s=STEPS[step]
+ controls.autoRotate=false
+ $('capN').textContent=`STEP ${step+1} OF ${STEPS.length}`;$('capH').textContent=s.h;$('capP').textContent=s.p
+ $('cBack').disabled=step===0;$('cNext').textContent=step===STEPS.length-1?'Finish':'Next'
+ document.querySelectorAll('#dots span').forEach((d,j)=>d.classList.toggle('on',j===step))
+ showLabels(s.show);flyTo(V(...s.cam),V(...s.tgt));s.go()
+}
+function startStory(){document.body.classList.add('story');$('answers').style.display='none';go(0)}
+function endStory(){if(cycle){clearInterval(cycle);cycle=null}document.body.classList.remove('story');showLabels();flyTo(HOME.p,HOME.t);if(S.ans>=0)showAnswer(S.ans)}
+$('play').onclick=startStory
+$('cNext').onclick=()=>step===STEPS.length-1?endStory():go(step+1)
+$('cBack').onclick=()=>go(step-1)
+$('cExit').onclick=endStory
+addEventListener('keydown',e=>{if(!document.body.classList.contains('story'))return;if(e.key==='ArrowRight')$('cNext').click();if(e.key==='ArrowLeft')go(step-1);if(e.key==='Escape')endStory()})
+
+addEventListener('resize',()=>{placeAnswers();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);labelR.setSize(innerWidth,innerHeight)})
+renderer.setAnimationLoop(now=>{
+ for(let j=anims.length-1;j>=0;j--){const a=anims[j],p=Math.min(1,(now-a.t0)/a.dur);a.fn(p);if(p>=1){anims.splice(j,1);a.res()}}
+ coverA+=(coverT-coverA)*0.12;pivot.rotation.x=coverA
+ if(fly){const p=Math.min(1,(now-fly.s)/fly.dur),e=ease(p);camera.position.lerpVectors(fly.p0,fly.p,e);controls.target.lerpVectors(fly.t0,fly.t,e);if(p>=1)fly=null}
+ controls.update();renderer.render(scene,camera);labelR.render(scene,camera)
+})
+</script>
+</body></html>

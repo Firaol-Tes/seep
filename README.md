@@ -1,0 +1,97 @@
+# Seep
+
+**Is the salt leaving your palms?**
+
+Seep is a handheld meter that tells a Liwa date palm farmer, in about two minutes, whether each irrigation really washes the salt below the roots or just wastes water, and whether the farm can **water less, safely**.
+
+Tatweer Hackathon Edition 2 · Track 1: Environment · Liwa, Al Dhafra, Abu Dhabi · Team AEGIS-X
+
+> **Try the meter in 3D:** **https://firaol-tes.github.io/seep/**
+> Turn it, open the cover, pour the two samples, press the button and see the answer. Press **Play the story** for the whole idea in 7 steps.
+
+---
+
+## 1. The problem
+
+| Fact | Value | Source |
+|---|---|---|
+| Salinity of the well water used on Liwa farms | up to about 22 dS/m | [1] |
+| Water applied in Liwa South | about 57,000 m³ per hectare per year, against a recommended ceiling of 32,000 | [1] |
+| Salinity measured in Liwa South farm soils | 8 to 40 dS/m | [1] |
+| Soil salinity at which date palm yield starts to fall | 4.0 dS/m, then about 3.6 % yield lost per extra dS/m | [2] |
+| Dates produced in Al Dhafra (2019) | 86,904 tonnes | [3] |
+
+Farms already apply far more water than the official ceiling, yet the soil around the roots stays salty. **The water is not washing the salt out where the roots are, and no farm measures whether it does.** Some farms over-water and drain the aquifer; others under-leach and lose yield. Without a measurement, nobody can tell which.
+
+The number that answers this is the **leaching fraction (LF)**: the share of the applied water that drains below the roots and carries salt with it [4, 5]. What a palm needs is the **leaching requirement (LR)**, given by the FAO formula for the salinity of the water [4]. Farmers have no simple, affordable tool that measures LF.
+
+## 2. The idea
+
+1. **A small cup under the roots.** Under one dripper, a funnel and a small cup are buried about 1 m deep, with a thin tube up to the surface. It has no electronics. It catches some of the water that got past the roots.
+2. **Two samples, once a week.** The worker takes water from the dripper (**IN**) and pulls up the water from the cup (**OUT**).
+3. **Pour, press, read.** Each sample is poured into its own funnel on the meter. One press of the button, and Seep measures the salt in both, works out **LF = salt in ÷ salt out**, and compares it with what the palm needs for that water.
+4. **One clear answer** on the screen:
+
+| Seep says | When | What it means |
+|---|---|---|
+| **Water less, save X %** | LF is well above what the palm needs | More water drains than needed; the saving is worked out from LF and LR |
+| **OK, keep going** | LF is close to what the palm needs | On target |
+| **Water more** | LF is well below what the palm needs | Salt is building up around the roots |
+| **Water too salty: blend or treat** | The water needs more than 40 % leaching | Washing alone cannot fix water this salty |
+| **No drainage reached the cup** | The cup is empty | Salt is building up: one deep watering, then check again in 2 days |
+
+5. **Where to look first.** A free Sentinel-2 satellite map [6] flags the palms that look most stressed, so the farmer samples those first. Every reading records whether the flag was right.
+6. **Advice people can use.** A phone app explains each answer by voice in Arabic, Urdu and English, keeps each palm's history, and sends a weekly card to the pump worker by WhatsApp.
+
+The answer is worked out **on the meter**, by fixed rules from the measurement and the FAO formula, so it is the same every time. The app only explains and translates it.
+
+## 3. Who it is for
+
+- **Farm owners and managers** in Liwa, who decide the watering schedule.
+- **Pump workers**, who run it every day.
+- **Water and farm agencies in Al Dhafra**, who want farms to use less groundwater without losing yield.
+
+## 4. How we will prove it
+
+| Check | Pass mark | When |
+|---|---|---|
+| The meter reads salt correctly | Two certified conductivity standards, 3 readings each, every reading within ±3 % | 11 Dec |
+| The meter gives the right LF | Within ±0.05 of a true LF made by weighing salt water on a 0.01 g scale, at LF 0.2, 0.3, 0.5 and 0.8, 3 repeats each | 13 Dec |
+| The buried cup really catches drainage | A see-through glass tank of farm sand shows it, and the cup water matches the drained water within ±3 % | 13 Dec |
+| Real people can use it | At least 2 people complete a reading on their own and explain the answer back, with written feedback and a recording | 14 Dec |
+| Salt is accounted for | Salt in = salt out + salt stored, within ±5 % | 17 Dec |
+
+## 5. Plan
+
+| Date | Milestone |
+|---|---|
+| 10 Dec | Check-in 2: plan and first piece of work (this repository and the 3D meter) |
+| 11-13 Dec | Build the meter; calibration and LF checks; first farm map |
+| 14 Dec | Testing with 2 people |
+| 15 Dec | Milestone 3: working core, test results, tester feedback, short video |
+| 16-17 Dec | Salt balance, voice advice and WhatsApp card; hardware freeze |
+| 19 Dec | Final submission: working meter and app, all results, 3-minute video, slides |
+
+## 6. What is in this repository
+
+| | |
+|---|---|
+| [`index.html`](index.html) | The interactive 3D meter and the story, live at https://firaol-tes.github.io/seep/ |
+| `README.md` | The problem, the idea, the proof plan and the timeline |
+
+The designs, photos, code, parts list and test results will be added here as each part is built and tested, and all of them will be here by the final submission on 19 December.
+
+**Status (10 Dec):** the problem analysis, the design and the test plan are done. Nothing has been wet-tested yet. The values on the 3D meter's screen are an example for a well near 10 dS/m, **not** a measurement.
+
+## References
+
+1. Athamneh B., Environment Agency – Abu Dhabi. *Salt-affected soils management: soil salinity management plan of the UAE.* FAO INSAS 1st meeting, 2021, slides 12-14. https://www.fao.org/fileadmin/user_upload/GSP/INSAS/1st_meeting/insas_United_Arab_Emirates-_updated_version.pdf
+2. Tanji K.K., Kielen N.C. *Agricultural drainage water management in arid and semi-arid areas.* FAO Irrigation and Drainage Paper 61, Annex 1, 2002 (after Maas and Hoffman 1977). https://www.fao.org/4/y4263e/y4263e0e.htm
+3. Statistics Centre – Abu Dhabi. *Agricultural Statistics 2019.* October 2020.
+4. Ayers R.S., Westcot D.W. *Water Quality for Agriculture.* FAO Irrigation and Drainage Paper 29 Rev. 1, 1985. http://www.fao.org/4/t0234e/T0234E03.htm
+5. Rhoades J.D., Kandiah A., Mashali A.M. *The use of saline waters for crop production.* FAO Irrigation and Drainage Paper 48, 1992, chapter 6. https://www.fao.org/4/t0667e/t0667e0b.htm
+6. European Space Agency. *Sentinel-2 mission overview.* https://sentiwiki.copernicus.eu/web/s2-mission
+
+## Licence
+
+MIT. See [`LICENSE`](LICENSE).
