@@ -9,7 +9,9 @@ We are **designing and building the meter ourselves**: the electronics, the 3D-p
 Tatweer Hackathon Edition 2 · Track 1: Environment · Liwa, Al Dhafra, Abu Dhabi · Team AEGIS-X
 
 > **Try the meter in 3D:** **https://firaol-tes.github.io/seep/**
-> See where the water comes from and where it goes on a Liwa farm, then turn the meter, pour the two samples, press the button and see the answer. Press **Play the story** for the whole idea in 9 steps.
+> See where the water comes from and where it goes on a Liwa farm, then turn the meter, pour the two samples, press the button and see the answer. Press **Play the story** for the whole idea in 9 steps. The page opens with a short summary, has a box **For partners**, and is also in Arabic (press **العربية**).
+
+**بالعربية:** Seep جهاز محمول يخبر مزارع نخيل التمر في ليوا، في دقيقتين تقريبًا، إن كانت كل رية تغسل الملح فعلًا إلى ما تحت الجذور أم تهدر الماء فقط. يأخذ العامل عيّنة ماء من النقّاط، وعيّنة أخرى من كوب صغير مدفون على عمق متر تقريبًا تحته، فيقارن Seep الملح في العيّنتين ويعطي إجابة واحدة واضحة: قلّل الري، أو استمر كما أنت، أو زد الري. نحن نصمّم الجهاز ونبنيه بأنفسنا. شاهد الفكرة كاملة بالعربية: **https://firaol-tes.github.io/seep/?lang=ar**
 
 ---
 
@@ -77,10 +79,10 @@ These are worked examples from published figures, not measurements. The real sav
 
 | Check | Pass mark | When |
 |---|---|---|
-| The meter reads salt correctly | Two certified conductivity standards, 3 readings each, every reading within ±3 % | 11 Dec |
-| The meter gives the right LF | Within ±0.05 of a true LF made by weighing salt water on a 0.01 g scale, at LF 0.2, 0.3, 0.5 and 0.8, 3 repeats each | 13 Dec |
-| The buried cup really catches drainage | A see-through glass tank of farm sand shows it, and the cup water matches the drained water within ±3 % | 13 Dec |
-| Real people can use it | At least 2 people complete a reading on their own and explain the answer back, with written feedback and a recording | 14 Dec |
+| The meter reads salt correctly | Two certified conductivity standards, 3 readings each, every reading within ±3 % | 13 Dec |
+| The meter gives the right LF | Within ±0.05 of a true LF made by weighing salt water on a 0.01 g scale, at LF 0.2, 0.3, 0.5 and 0.8, 3 repeats each | 14 Dec |
+| The buried cup really catches drainage | A see-through glass tank of farm sand shows it, and the cup water matches the drained water within ±3 % | 14 Dec |
+| Real people can use it | At least 2 people complete a reading on their own and explain the answer back, with written feedback and a recording | 14-15 Dec |
 | Salt is accounted for | Salt in = salt out + salt stored, within ±5 % | 17 Dec |
 
 ## 7. Plan
@@ -88,8 +90,8 @@ These are worked examples from published figures, not measurements. The real sav
 | Date | Milestone |
 |---|---|
 | 10 Dec | Check-in 2: plan and first piece of work (this repository and the 3D meter) |
-| 11-13 Dec | Build the meter; calibration and LF checks; first farm map |
-| 14 Dec | Testing with 2 people |
+| 11-14 Dec | Build the meter (first readings 13 Dec); calibration and LF checks; first farm map |
+| 14-15 Dec | Testing with 2 people |
 | 15 Dec | Milestone 3: working core, test results, tester feedback, short video |
 | 16-17 Dec | Salt balance, voice advice and WhatsApp card; hardware freeze |
 | 19 Dec | Final submission: working meter and app, all results, 3-minute video, slides |
@@ -98,12 +100,23 @@ These are worked examples from published figures, not measurements. The real sav
 
 | | |
 |---|---|
-| [`index.html`](index.html) | The interactive 3D farm and meter, and the story, live at https://firaol-tes.github.io/seep/ |
+| [`index.html`](index.html) | The interactive 3D farm and meter, the story, a short summary and a box for partners, in English and Arabic, live at https://firaol-tes.github.io/seep/ |
 | `README.md` | The problem, the idea, what it could save, the proof plan and the timeline |
 
 The designs, photos, code, parts list and test results will be added here as each part is built and tested, and all of them will be here by the final submission on 19 December.
 
-**Status (10 Dec):** the problem analysis, the design and the test plan are done. Nothing has been wet-tested yet. The values on the 3D meter's screen are an example for a well near 10 dS/m, **not** a measurement.
+**Status (11 Dec):** the problem analysis, the design and the test plan are done, and the meter is being built. Nothing has been wet-tested yet; the first readings are planned for 13 Dec. The values on the 3D meter's screen are an example for a well near 10 dS/m, **not** a measurement.
+
+## 9. For partners and reviewers
+
+We would welcome:
+
+1. A review of the idea, and anything we should change.
+2. An introduction to a few farmers in Liwa or Al Dhafra who would let us try the meter.
+3. Comments from an irrigation or date palm expert.
+4. Any data you can share on water or soil salinity in Liwa.
+
+If you reached this page from our message, please reply there. Thank you.
 
 ## References
 

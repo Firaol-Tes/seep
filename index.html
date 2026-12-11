@@ -6,10 +6,26 @@
 html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif;color:#f1f4ef}
 body{background:radial-gradient(ellipse at 55% 45%,#3d4a43 0%,#1b231f 58%,#0b0f0d 100%)}
 #stage{position:fixed;inset:0}.labels{position:absolute;inset:0;pointer-events:none}
-.hud{position:fixed;left:32px;top:26px;max-width:440px}
+.hud{position:fixed;left:24px;top:20px;max-width:470px;background:rgba(14,19,17,.58);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px 22px 16px;backdrop-filter:blur(6px)}
 .tag{font-size:13px;color:#9fb3a8;letter-spacing:.3px}
 .hud h1{font-size:46px;margin:4px 0 0;letter-spacing:-1px;font-weight:700}
-.hud p{margin:6px 0 16px;font-size:18px;color:#c9d3cc;line-height:1.45}
+.hud p{margin:6px 0 12px;font-size:18px;color:#c9d3cc;line-height:1.45}
+.intro{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px}.intro li{font-size:15px;line-height:1.45;color:#c9d3cc}.intro b{color:#9FE1CB;font-weight:600}
+.hud.min .intro{display:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ghost{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f1f4ef;border-radius:40px;padding:12px 18px;font:inherit;font-size:15px;cursor:pointer}.ghost:hover{background:rgba(255,255,255,.13)}
+.mini{display:block;background:none;border:0;color:#9fb3a8;font:inherit;font-size:13px;padding:10px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#part{display:none;position:fixed;inset:0;z-index:20;background:rgba(5,8,7,.6);place-items:center;padding:16px}#part.on{display:grid}
+#part .box{position:relative;background:#fafaf7;color:#1d2a22;border-radius:18px;width:min(580px,100%);max-height:88vh;overflow:auto;padding:22px 26px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#part h2{margin:0 0 10px;font-size:22px;padding-inline-end:32px}
+#part p,#part li{font-size:15.5px;line-height:1.5;color:#3d4a43;margin:0 0 10px}#part li{margin-bottom:5px}
+#part ol{margin:0 0 14px;padding-inline-start:22px}#part b{color:#1d2a22}
+#part .k{font-weight:600;color:#2E6B3A;margin-bottom:6px}
+#part .note{font-size:14px;color:#5c6b63;border-top:1px solid #e3e1d8;padding-top:12px;margin-top:4px}
+#part a{color:#2E6B3A;font-weight:600}
+#part .x{position:absolute;top:10px;inset-inline-end:12px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#5c6b63;padding:4px 8px}
+.labels{direction:ltr}[dir=rtl] .lab{direction:rtl}
+[dir=rtl] .hud{left:auto;right:24px}[dir=rtl] .hint{right:auto;left:28px;text-align:left}[dir=rtl] .foot{left:auto;right:32px}
 #play{border:0;border-radius:40px;padding:13px 24px 13px 18px;font:inherit;font-size:17px;font-weight:600;background:#5DCAA5;color:#0b2a20;cursor:pointer;display:inline-flex;gap:10px;align-items:center}
 #play:hover{background:#7fdcbc}#play i{width:0;height:0;border-left:12px solid #0b2a20;border-top:7px solid transparent;border-bottom:7px solid transparent}
 .hint{position:fixed;right:28px;top:30px;font-size:13px;color:#9aa69f;text-align:right;line-height:1.6}.hint a{color:#5DCAA5}
@@ -32,29 +48,183 @@ body{background:radial-gradient(ellipse at 55% 45%,#3d4a43 0%,#1b231f 58%,#0b0f0
 #err{display:none;position:fixed;inset:0;place-items:center;text-align:center;font-size:18px;color:#c9d3cc;padding:20px}
 body.story .bar,body.story .hint,body.story .hud,body.story .answers,body.story .foot{display:none!important}body.story #cap{display:block}
 @media(max-width:1100px){.foot{display:none}}
-@media(max-width:700px){.hud{left:18px;top:16px;right:18px}.hud h1{font-size:34px}.hud p{font-size:15px;margin-bottom:10px}.hint{display:none}.bar button{padding:8px 10px;font-size:14px}}
+@media(max-width:700px){.hud,[dir=rtl] .hud{left:10px;top:10px;right:10px;max-width:none;padding:10px 14px 12px}.hud h1{font-size:30px}.hud p{font-size:14.5px;margin-bottom:8px}.intro{gap:5px;margin-bottom:10px}.intro li{font-size:13.5px;line-height:1.4}#play,.ghost{padding:9px 14px;font-size:14px}.mini{padding-top:7px}.hint{display:none}.bar button{padding:8px 10px;font-size:14px}#part .box{padding:18px 18px 12px}}
 </style></head><body>
 <div id="stage"></div>
-<header class="hud">
- <div class="tag">Tatweer Hackathon · Track 1: Environment · Liwa, Al Dhafra</div>
+<header class="hud" id="hud">
+ <div class="tag" data-i="tag">Tatweer Hackathon · Track 1: Environment · Liwa, Al Dhafra</div>
  <h1>Seep</h1>
- <p>Is the salt leaving your palms? Pour two samples, press one button, get one clear answer.</p>
- <button id="play"><i></i>Play the story</button>
+ <p data-i="lead">Is the salt leaving your palms? Pour two samples, press one button, get one clear answer.</p>
+ <ul class="intro" id="intro">
+  <li data-i="i1"><b>The problem.</b> Farms in Liwa South apply about 57,000 m³ of salty groundwater per hectare a year, almost twice the recommended ceiling. Yet no farm can tell whether that water is washing the salt below the roots.</li>
+  <li data-i="i2"><b>How Seep works.</b> Take one water sample from the dripper and one from a small cup buried about 1 m under it. Seep compares the salt in the two and says: water less, keep going, or water more.</li>
+  <li data-i="i3"><b>What it could save.</b> In our worked example, a farm that over-waters could use about 24 % less water, about 13,600 m³ per hectare a year, without losing yield.</li>
+ </ul>
+ <div class="acts"><button id="play"><i></i><span data-i="play">Play the story</span></button><button id="bPart" class="ghost" data-i="partners">For partners</button><button id="bLang" class="ghost" lang="ar">العربية</button></div>
+ <button id="bIntro" class="mini">Hide summary</button>
 </header>
-<div class="hint">Drag to turn · scroll or pinch to zoom<br><a href="https://github.com/Firaol-Tes/seep">About the project</a></div>
-<div class="answers" id="answers"><span>The five answers:</span><button data-a="0">Water less</button><button data-a="1">OK, keep going</button><button data-a="2">Water more</button><button data-a="3">Too salty</button><button data-a="4">Cup empty</button></div>
+<div class="hint"><span data-i="drag">Drag to turn · scroll or pinch to zoom</span><br><a href="https://github.com/Firaol-Tes/seep" data-i="about">About the project</a></div>
+<div class="answers" id="answers"><span data-i="five">The five answers:</span><button data-a="0" data-i="a0">Water less</button><button data-a="1" data-i="a1">OK, keep going</button><button data-a="2" data-i="a2">Water more</button><button data-a="3" data-i="a3">Too salty</button><button data-a="4" data-i="a4">Cup empty</button></div>
 <nav class="bar" id="bar" aria-label="Explore Seep">
- <span class="seg"><button id="vMeter" class="on">Meter</button><button id="vFarm">On the farm</button></span>
+ <span class="seg"><button id="vMeter" class="on" data-i="nMeter">Meter</button><button id="vFarm" data-i="nFarm">On the farm</button></span>
  <span class="sep"></span>
- <span class="grp" id="gMeter"><button id="bCover">Open cover</button><button id="bIn">Pour IN</button><button id="bOut">Pour OUT</button><button id="bRead" class="pri">Press the button</button><button id="bPhone">Phone app</button></span>
- <span class="grp" id="gFarm" style="display:none"><button id="bFlow" class="on">Water flow</button></span>
- <span class="sep"></span><button id="bLab" class="on">Labels</button><button id="bSpin" class="on">Spin</button><button id="bReset">Reset</button>
+ <span class="grp" id="gMeter"><button id="bCover">Open cover</button><button id="bIn" data-i="nIn">Pour IN</button><button id="bOut" data-i="nOut">Pour OUT</button><button id="bRead" class="pri" data-i="nRead">Press the button</button><button id="bPhone" data-i="nPhone">Phone app</button></span>
+ <span class="grp" id="gFarm" style="display:none"><button id="bFlow" class="on" data-i="nFlow">Water flow</button></span>
+ <span class="sep"></span><button id="bLab" class="on" data-i="nLab">Labels</button><button id="bSpin" class="on" data-i="nSpin">Spin</button><button id="bReset" data-i="nReset">Reset</button>
 </nav>
-<div class="foot">The meter we are building, and how it is used on a farm. Not to scale. Screen values are examples, not measurements.</div>
+<div class="foot" data-i="foot">The meter we are building, and how it is used on a farm. Not to scale. Screen values are examples, not measurements.</div>
 <div id="cap" role="dialog" aria-label="Story"><div class="n" id="capN"></div><h2 id="capH"></h2><p id="capP"></p>
- <div class="row"><div id="dots"></div><button id="cBack">Back</button><button id="cNext" class="pri">Next</button><button id="cExit">Close</button></div></div>
-<div id="err">The 3D view needs WebGL and an internet connection to load.<br>Please open this page in Chrome, Edge or Safari while online.</div>
+ <div class="row"><div id="dots"></div><button id="cBack" data-i="back">Back</button><button id="cNext" class="pri">Next</button><button id="cExit" data-i="close">Close</button></div></div>
+<div id="part" role="dialog" aria-modal="true" aria-labelledby="partH"><div class="box">
+ <button class="x" id="partX" aria-label="Close">×</button>
+ <h2 id="partH" data-i="pH">For partners and reviewers</h2>
+ <p data-i="pIntro">Seep is a student project in the Tatweer Hackathon (Edition 2, Track 1: Environment, Al Dhafra). We are designing and building the meter ourselves.</p>
+ <p class="k" data-i="pAsk">We would welcome:</p>
+ <ol><li data-i="pA1">A review of the idea, and anything we should change.</li><li data-i="pA2">An introduction to a few farmers in Liwa or Al Dhafra who would let us try the meter.</li><li data-i="pA3">Comments from an irrigation or date palm expert.</li><li data-i="pA4">Any data you can share on water or soil salinity in Liwa.</li></ol>
+ <p data-i="pNow"><b>Where we are (11 Dec 2026):</b> the problem analysis, the design and the test plan are done, and the meter is being built. Nothing has been wet-tested yet, and the screen values are examples.</p>
+ <p data-i="pNext"><b>Next:</b> first readings 13 Dec · testing with 2 people 14–15 Dec · working core 15 Dec · final submission 19 Dec.</p>
+ <p data-i="pMore">Full details, figures and sources: <a href="https://github.com/Firaol-Tes/seep">About the project</a></p>
+ <p class="note" data-i="pReply">If you reached this page from our message, please reply there. Thank you.</p>
+</div></div>
+<div id="err" data-i="err">The 3D view needs WebGL and an internet connection to load.<br>Please open this page in Chrome, Edge or Safari while online.</div>
 
+<script>
+/* =========================== ENGLISH AND ARABIC TEXT =========================== */
+const ABOUT='<a href="https://github.com/Firaol-Tes/seep">'
+const I18N={
+en:{title:'Seep · the meter and the farm in 3D',
+ tag:'Tatweer Hackathon · Track 1: Environment · Liwa, Al Dhafra',
+ lead:'Is the salt leaving your palms? Pour two samples, press one button, get one clear answer.',
+ i1:'<b>The problem.</b> Farms in Liwa South apply about 57,000 m³ of salty groundwater per hectare a year, almost twice the recommended ceiling. Yet no farm can tell whether that water is washing the salt below the roots.',
+ i2:'<b>How Seep works.</b> Take one water sample from the dripper and one from a small cup buried about 1 m under it. Seep compares the salt in the two and says: water less, keep going, or water more.',
+ i3:'<b>What it could save.</b> In our worked example, a farm that over-waters could use about 24 % less water, about 13,600 m³ per hectare a year, without losing yield.',
+ play:'Play the story',partners:'For partners',hide:'Hide summary',show:'Show summary',
+ drag:'Drag to turn · scroll or pinch to zoom',about:'About the project',
+ five:'The five answers:',a0:'Water less',a1:'OK, keep going',a2:'Water more',a3:'Too salty',a4:'Cup empty',
+ nMeter:'Meter',nFarm:'On the farm',nIn:'Pour IN',nOut:'Pour OUT',nRead:'Press the button',nPhone:'Phone app',nFlow:'Water flow',nLab:'Labels',nSpin:'Spin',nReset:'Reset',
+ cOpen:'Open cover',cClose:'Close cover',
+ foot:'The meter we are building, and how it is used on a farm. Not to scale. Screen values are examples, not measurements.',
+ back:'Back',next:'Next',finish:'Finish',close:'Close',stepN:'STEP {n} OF {m}',
+ err:'The 3D view needs WebGL and an internet connection to load.<br>Please open this page in Chrome, Edge or Safari while online.',
+ pH:'For partners and reviewers',
+ pIntro:'Seep is a student project in the Tatweer Hackathon (Edition 2, Track 1: Environment, Al Dhafra). We are designing and building the meter ourselves.',
+ pAsk:'We would welcome:',
+ pA1:'A review of the idea, and anything we should change.',
+ pA2:'An introduction to a few farmers in Liwa or Al Dhafra who would let us try the meter.',
+ pA3:'Comments from an irrigation or date palm expert.',
+ pA4:'Any data you can share on water or soil salinity in Liwa.',
+ pNow:'<b>Where we are (11 Dec 2026):</b> the problem analysis, the design and the test plan are done, and the meter is being built. Nothing has been wet-tested yet, and the screen values are examples.',
+ pNext:'<b>Next:</b> first readings 13 Dec · testing with 2 people 14–15 Dec · working core 15 Dec · final submission 19 Dec.',
+ pMore:'Full details, figures and sources: '+ABOUT+'About the project</a>',
+ pReply:'If you reached this page from our message, please reply there. Thank you.',
+ L_in:'<b>IN</b> funnel: water from the dripper',
+ L_out:'<b>OUT</b> funnel: water from the buried cup',
+ L_cover:'<b>Flip cover</b>: a splash guard when open',
+ L_spout:'Extra water runs out of the <b>spouts</b>',
+ L_button:'<b>One button</b>, in the middle',
+ L_screen:'<b>Round screen</b>: one clear answer',
+ L_camera:'<b>Camera</b> underneath reads the palm\'s QR tag',
+ L_phone:'<b>Phone app</b>: the AI says what to do, by voice',
+ L_fAqu:'Salty <b>groundwater</b> (the aquifer), far below',
+ L_fWell:'<b>Well and pump</b>: the farm\'s only water',
+ L_fPipe:'<b>Drip line</b> to every palm',
+ L_fIn:'<b>IN</b>: catch water from the dripper',
+ L_fTube:'<b>OUT</b>: pull water up the thin tube',
+ L_fCup:'<b>Buried cup</b>, about 1 m deep: catches the water that got past the roots',
+ L_fRoots:'<b>Roots</b> take the water; the salt stays behind',
+ L_fDown:'Water that passes the roots carries the <b>salt</b> down',
+ L_fSalt:'White <b>salt crust</b> on the sand',
+ L_fPalm:'<b>Date palm</b>',
+ steps:[
+  ['The problem','Liwa\'s date palms are watered with salty groundwater. Every watering leaves salt in the soil, so farms use extra water to wash it below the roots: about 57,000 m³ per hectare a year, almost twice the Environment Agency\'s ceiling. Yet the soil around the roots stays salty, and no farm can tell whether the water is doing its job.'],
+  ['Where the water comes from','The farm pumps it from the aquifer, the groundwater under the sand. In Liwa this water is salty, up to about 22 dS/m, and its level is falling. A drip line carries it to every palm.'],
+  ['Where the water goes','The palm takes up the water and leaves the salt behind in the soil. Only the water that drains past the roots carries salt away. Too little, and salt builds up around the roots and the yield falls. Too much, and water from the aquifer is wasted.'],
+  ['Two samples, once a week','IN: catch a little water straight from the dripper. OUT: a small cup buried about 1 m under the same dripper catches the water that got past the roots; pull it up the thin tube with a syringe. Nothing in the ground needs power.'],
+  ['Pour them in','Open the flip cover and pour each sample into its own funnel, from a cup, a syringe or a bottle: blue for IN, amber for OUT. Extra water runs out of the spouts, away from the electronics.'],
+  ['Close the cover, press the button','Close the cover, then press the one button in the middle, under your thumb. Seep measures the salt in both samples and corrects for temperature. The camera underneath reads the palm\'s QR tag, so each reading is saved for the right palm.'],
+  ['One clear answer','Seep works out the leaching fraction, LF = salt in ÷ salt out: the share of the water that carried salt below the roots. It compares LF with what the palm needs for that water (the FAO leaching requirement). Here LF is 0.41 and the palm needs 0.22, so this farm can water about 24 % less. On a Liwa South farm, which applies about 57,000 m³ per hectare a year, that is about 13,600 m³ saved per hectare every year. (Example values.)'],
+  ['Five possible answers','Water less, save X % · OK, keep going · Water more · Water too salty: blend or treat · No drainage reached the cup. The answer is worked out on the meter by fixed rules, so it is the same every time.'],
+  ['Anyone can use it, and the AI says what to do','There is nothing to set up and no numbers to work out, so anyone, of any age, can take a reading. The phone app\'s AI then looks at each palm\'s history, the salt-crust photo and the farm map, and says what to do next, by voice in Arabic, Urdu or English. A free satellite map shows which palms to check first. The AI explains; it never changes the measured answer.']]},
+ar:{title:'Seep · الجهاز والمزرعة بثلاثة أبعاد',
+ tag:'هاكاثون تطوير · المسار 1: البيئة · ليوا، الظفرة',
+ lead:'هل يخرج الملح من منطقة جذور نخيلك؟ صُبّ عيّنتين، واضغط زرًا واحدًا، واحصل على إجابة واضحة.',
+ i1:'<b>المشكلة.</b> تستخدم مزارع جنوب ليوا نحو 57,000 م³ من المياه الجوفية المالحة للهكتار سنويًا، أي قرابة ضعف الحد الموصى به. ومع ذلك لا تستطيع أي مزرعة أن تعرف إن كانت هذه المياه تغسل الملح إلى ما تحت الجذور.',
+ i2:'<b>كيف يعمل Seep.</b> خذ عيّنة ماء من النقّاط، وعيّنة أخرى من كوب صغير مدفون على عمق متر تقريبًا تحته. يقارن Seep الملح في العيّنتين ويقول: قلّل الري، أو استمر كما أنت، أو زد الري.',
+ i3:'<b>ما يمكن توفيره.</b> في مثالنا المحسوب، يمكن لمزرعة تُفرط في الري أن تستخدم مياهًا أقل بنحو 24%، أي قرابة 13,600 م³ للهكتار سنويًا، دون خسارة في المحصول.',
+ play:'شاهد القصة',partners:'للشركاء',hide:'إخفاء الملخص',show:'عرض الملخص',
+ drag:'اسحب للتدوير · مرّر أو باعد بإصبعين للتكبير',about:'عن المشروع (بالإنجليزية)',
+ five:'الإجابات الخمس:',a0:'قلّل الري',a1:'جيد، استمر',a2:'زد الري',a3:'مالحة جدًا',a4:'الكوب فارغ',
+ nMeter:'الجهاز',nFarm:'في المزرعة',nIn:'صُبّ IN',nOut:'صُبّ OUT',nRead:'اضغط الزر',nPhone:'تطبيق الهاتف',nFlow:'حركة المياه',nLab:'التسميات',nSpin:'تدوير',nReset:'إعادة',
+ cOpen:'افتح الغطاء',cClose:'أغلق الغطاء',
+ foot:'الجهاز الذي نبنيه، وطريقة استخدامه في المزرعة. الرسم ليس بمقياس حقيقي، والقيم على الشاشة أمثلة وليست قياسات.',
+ back:'السابق',next:'التالي',finish:'إنهاء',close:'إغلاق',stepN:'الخطوة {n} من {m}',
+ err:'يحتاج العرض ثلاثي الأبعاد إلى WebGL واتصال بالإنترنت.<br>يُرجى فتح هذه الصفحة في Chrome أو Edge أو Safari أثناء الاتصال.',
+ pH:'للشركاء والمراجعين',
+ pIntro:'Seep مشروع طلابي في هاكاثون تطوير (النسخة الثانية، المسار 1: البيئة، منطقة الظفرة). نحن نصمّم الجهاز ونبنيه بأنفسنا.',
+ pAsk:'نرحّب بما يلي:',
+ pA1:'مراجعة الفكرة، وأي شيء ينبغي أن نغيّره.',
+ pA2:'التعريف ببعض المزارعين في ليوا أو الظفرة ممن يسمحون لنا بتجربة الجهاز.',
+ pA3:'ملاحظات من خبير في الري أو في نخيل التمر.',
+ pA4:'أي بيانات يمكن مشاركتها عن ملوحة المياه أو التربة في ليوا.',
+ pNow:'<b>أين وصلنا (11 ديسمبر 2026):</b> اكتمل تحليل المشكلة والتصميم وخطة الاختبار، والجهاز قيد البناء. لم يُختبر بالماء بعد، والقيم الظاهرة على الشاشة أمثلة.',
+ pNext:'<b>القادم:</b> أول القراءات 13 ديسمبر · تجربة مع شخصين 14–15 ديسمبر · نسخة عاملة 15 ديسمبر · التسليم النهائي 19 ديسمبر.',
+ pMore:'التفاصيل الكاملة والأرقام والمصادر (بالإنجليزية): '+ABOUT+'عن المشروع</a>',
+ pReply:'إذا وصلت إلى هذه الصفحة من رسالتنا، يُرجى الرد عليها. شكرًا لك.',
+ L_in:'قمع <b>IN</b>: ماء من النقّاط',
+ L_out:'قمع <b>OUT</b>: ماء من الكوب المدفون',
+ L_cover:'<b>غطاء قلّاب</b>: يحمي من الرذاذ عند فتحه',
+ L_spout:'يخرج الماء الزائد من <b>الفتحات</b>',
+ L_button:'<b>زر واحد</b> في المنتصف',
+ L_screen:'<b>شاشة دائرية</b>: إجابة واحدة واضحة',
+ L_camera:'<b>كاميرا</b> في الأسفل تقرأ رمز QR الخاص بالنخلة',
+ L_phone:'<b>تطبيق الهاتف</b>: الذكاء الاصطناعي يقول ما يجب فعله، بالصوت',
+ L_fAqu:'<b>مياه جوفية</b> مالحة (الخزان الجوفي) في الأعماق',
+ L_fWell:'<b>البئر والمضخة</b>: مصدر المياه الوحيد للمزرعة',
+ L_fPipe:'<b>خط التنقيط</b> إلى كل نخلة',
+ L_fIn:'<b>IN</b>: التقط الماء من النقّاط',
+ L_fTube:'<b>OUT</b>: اسحب الماء عبر الأنبوب الرفيع',
+ L_fCup:'<b>كوب مدفون</b> على عمق متر تقريبًا: يجمع الماء الذي تجاوز الجذور',
+ L_fRoots:'<b>الجذور</b> تأخذ الماء، ويبقى الملح',
+ L_fDown:'الماء الذي يتجاوز الجذور يحمل <b>الملح</b> إلى الأسفل',
+ L_fSalt:'<b>قشرة ملح</b> بيضاء على الرمل',
+ L_fPalm:'<b>نخلة التمر</b>',
+ steps:[
+  ['المشكلة','تُسقى نخيل ليوا بمياه جوفية مالحة. كل رية تترك ملحًا في التربة، لذلك تستخدم المزارع ماءً إضافيًا لغسله إلى ما تحت الجذور: نحو 57,000 م³ للهكتار سنويًا، أي قرابة ضعف الحد الذي وضعته هيئة البيئة – أبوظبي. ومع ذلك تبقى التربة حول الجذور مالحة، ولا تستطيع أي مزرعة أن تعرف إن كان الماء يؤدي عمله.'],
+  ['من أين يأتي الماء','تضخ المزرعة الماء من الخزان الجوفي تحت الرمال. وفي ليوا هذا الماء مالح، تصل ملوحته إلى نحو 22 ديسيسيمنز/م، ومنسوبه في انخفاض. ويحمله خط التنقيط إلى كل نخلة.'],
+  ['إلى أين يذهب الماء','تمتص النخلة الماء وتترك الملح في التربة. والماء الذي يتسرب إلى ما تحت الجذور هو وحده الذي يحمل الملح بعيدًا. إن كان قليلًا تراكم الملح حول الجذور وقلّ المحصول، وإن كان كثيرًا ضاع ماء الخزان الجوفي.'],
+  ['عيّنتان مرة في الأسبوع','IN: التقط قليلًا من الماء مباشرة من النقّاط. OUT: كوب صغير مدفون على عمق متر تقريبًا تحت النقّاط نفسه يجمع الماء الذي تجاوز الجذور؛ اسحبه عبر الأنبوب الرفيع بمحقنة. لا شيء في الأرض يحتاج إلى كهرباء.'],
+  ['صُبّ العيّنتين','افتح الغطاء القلّاب وصُبّ كل عيّنة في قمعها، من كوب أو محقنة أو قارورة: الأزرق لـ IN والكهرماني لـ OUT. يخرج الماء الزائد من الفتحات بعيدًا عن الإلكترونيات.'],
+  ['أغلق الغطاء واضغط الزر','أغلق الغطاء، ثم اضغط الزر الوحيد في المنتصف، تحت إبهامك. يقيس Seep الملح في العيّنتين ويصحّح القراءة حسب درجة الحرارة. وتقرأ الكاميرا في الأسفل رمز QR الخاص بالنخلة، فتُحفظ كل قراءة للنخلة الصحيحة.'],
+  ['إجابة واحدة واضحة','يحسب Seep نسبة الغسيل LF = ملح الداخل ÷ ملح الخارج، أي حصة الماء التي حملت الملح إلى ما تحت الجذور، ثم يقارنها بما تحتاجه النخلة مع هذا الماء (احتياج الغسيل حسب منظمة الفاو). هنا LF تساوي 0.41 والنخلة تحتاج 0.22، لذا يمكن لهذه المزرعة أن تقلل الري بنحو 24%. وفي مزرعة في جنوب ليوا تستخدم نحو 57,000 م³ للهكتار سنويًا، يعني ذلك توفير نحو 13,600 م³ للهكتار كل عام. (قيم توضيحية.)'],
+  ['خمس إجابات ممكنة','قلّل الري ووفّر X% · جيد، استمر · زد الري · المياه مالحة جدًا: اخلطها أو عالجها · لم يصل ماء إلى الكوب. تُحسب الإجابة على الجهاز نفسه بقواعد ثابتة، فتكون هي نفسها في كل مرة.'],
+  ['يستطيع أي شخص استخدامه، والذكاء الاصطناعي يقول ما يجب فعله','لا يحتاج إلى إعداد ولا إلى حسابات، فيستطيع أي شخص، من أي عمر، أن يأخذ قراءة. ثم يطّلع الذكاء الاصطناعي في تطبيق الهاتف على سجل كل نخلة وصورة قشرة الملح وخريطة المزرعة، ويقول ما الخطوة التالية، بالصوت بالعربية أو الأردية أو الإنجليزية. وتُظهر خريطة أقمار صناعية مجانية النخيل التي يجب فحصها أولًا. الذكاء الاصطناعي يشرح، لكنه لا يغيّر الإجابة المقيسة أبدًا.']]}}
+let LANG=new URLSearchParams(location.search).get('lang');try{LANG=LANG||localStorage.getItem('seepLang')}catch(e){}
+if(!I18N[LANG])LANG='en'
+window.tr=k=>k in I18N[LANG]?I18N[LANG][k]:k in I18N.en?I18N.en[k]:k
+;(()=>{
+ const $=id=>document.getElementById(id),hud=$('hud'),part=$('part')
+ const introBtn=()=>{$('bIntro').textContent=tr(hud.classList.contains('min')?'show':'hide')}
+ function applyLang(){
+  const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';document.title=tr('title')
+  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=tr(e.dataset.i)})
+  const b=$('bLang');b.textContent=LANG==='ar'?'English':'العربية';b.lang=LANG==='ar'?'en':'ar'
+  $('partX').setAttribute('aria-label',tr('close'));introBtn()
+  dispatchEvent(new Event('langchange'))
+ }
+ $('bLang').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('seepLang',LANG)}catch(e){}
+  const u=new URL(location.href);LANG==='en'?u.searchParams.delete('lang'):u.searchParams.set('lang',LANG);history.replaceState(null,'',u);applyLang()}
+ // the short summary: hide or show it; on a phone it folds away once the visitor starts exploring
+ $('bIntro').onclick=()=>{hud.classList.toggle('min');introBtn()}
+ if(innerWidth<700){const fold=()=>{if(!hud.classList.contains('min')){hud.classList.add('min');introBtn()}};$('stage').addEventListener('pointerdown',fold,{once:true});$('bar').addEventListener('click',fold,{once:true})}
+ // the box for partners and reviewers (also opens from a link ending in #partners)
+ const openPart=()=>{part.classList.add('on');$('partX').focus()},closePart=()=>{part.classList.remove('on');if(location.hash==='#partners')history.replaceState(null,'',location.pathname+location.search)}
+ $('bPart').onclick=openPart;$('partX').onclick=closePart
+ part.addEventListener('click',e=>{if(e.target===part)closePart()})
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&part.classList.contains('on'))closePart()})
+ if(location.hash==='#partners')openPart()
+ applyLang()
+})()
+</script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script>setTimeout(()=>{if(!window.__ok)document.getElementById('err').style.display='grid'},8000)</script>
 <script type="module">
@@ -304,25 +474,26 @@ function flow(on){flowOn=on;$('bFlow').classList.toggle('on',on);parts.forEach(p
 
 /* =========================== LABELS =========================== */
 const LABS={}
-function lab(key,html,par,pos,v,def=true,need,wide){const d=document.createElement('div');d.className=wide?'lab w':'lab';d.innerHTML=html;const o=new CSS2DObject(d);o.position.copy(pos);par.add(o);LABS[key]={d,v,def,need}}
-lab('in','<b>IN</b> funnel: water from the dripper',meter,V(-3.4,5.0,3.6),'meter')
-lab('out','<b>OUT</b> funnel: water from the buried cup',meter,V(3.6,5.0,3.6),'meter')
-lab('cover','<b>Flip cover</b>: a splash guard when open',pivot,V(0,0.7,6.6),'meter')
-lab('spout','Extra water runs out of the <b>spouts</b>',meter,V(0,1.3,9.7),'meter')
-lab('button','<b>One button</b>, in the middle',meter,V(0,5.0,-0.8),'meter')
-lab('screen','<b>Round screen</b>: one clear answer',meter,V(0,6.7,-5.6),'meter')
-lab('camera','<b>Camera</b> underneath reads the palm\'s QR tag',meter,V(4.4,0.5,-5.0),'meter')
-lab('phone','<b>Phone app</b>: the AI says what to do, by voice',phone,V(0,1.6,-8.8),'meter',true,()=>phone.visible)
-lab('fAqu','Salty <b>groundwater</b> (the aquifer), far below',farm,V(-5,-11.5,10.3),'farm')
-lab('fWell','<b>Well and pump</b>: the farm\'s only water',farm,V(13.6,3.6,8.85),'farm')
-lab('fPipe','<b>Drip line</b> to every palm',farm,V(6,1.0,8.85),'farm',false)
-lab('fIn','<b>IN</b>: catch water from the dripper',farm,V(-5.6,2.0,9.0),'farm',false)
-lab('fTube','<b>OUT</b>: pull water up the thin tube',farm,V(0.6,3.4,9.85),'farm',false)
-lab('fCup','<b>Buried cup</b>, about 1 m deep: catches the water that got past the roots',farm,V(1.9,-5.5,10.3),'farm',true,null,true)
-lab('fRoots','<b>Roots</b> take the water; the salt stays behind',farm,V(-9.2,-1.6,10.3),'farm',false,null,true)
-lab('fDown','Water that passes the roots carries the <b>salt</b> down',farm,V(3.2,-7.2,10.3),'farm',false,null,true)
-lab('fSalt','White <b>salt crust</b> on the sand',farm,V(3.4,0.5,5.8),'farm',false)
-lab('fPalm','<b>Date palm</b>',farm,V(-3,27,4),'farm',false)
+// label text comes from the English / Arabic table (keys L_<name>)
+function lab(key,par,pos,v,def=true,need,wide){const d=document.createElement('div');d.className=wide?'lab w':'lab';d.innerHTML=tr('L_'+key);const o=new CSS2DObject(d);o.position.copy(pos);par.add(o);LABS[key]={d,v,def,need}}
+lab('in',meter,V(-3.4,5.0,3.6),'meter')
+lab('out',meter,V(3.6,5.0,3.6),'meter')
+lab('cover',pivot,V(0,0.7,6.6),'meter')
+lab('spout',meter,V(0,1.3,9.7),'meter')
+lab('button',meter,V(0,5.0,-0.8),'meter')
+lab('screen',meter,V(0,6.7,-5.6),'meter')
+lab('camera',meter,V(4.4,0.5,-5.0),'meter')
+lab('phone',phone,V(0,1.6,-8.8),'meter',true,()=>phone.visible)
+lab('fAqu',farm,V(-5,-11.5,10.3),'farm')
+lab('fWell',farm,V(13.6,3.6,8.85),'farm')
+lab('fPipe',farm,V(6,1.0,8.85),'farm',false)
+lab('fIn',farm,V(-5.6,2.0,9.0),'farm',false)
+lab('fTube',farm,V(0.6,3.4,9.85),'farm',false)
+lab('fCup',farm,V(1.9,-5.5,10.3),'farm',true,null,true)
+lab('fRoots',farm,V(-9.2,-1.6,10.3),'farm',false,null,true)
+lab('fDown',farm,V(3.2,-7.2,10.3),'farm',false,null,true)
+lab('fSalt',farm,V(3.4,0.5,5.8),'farm',false)
+lab('fPalm',farm,V(-3,27,4),'farm',false)
 let labelsOn=!small,view='meter'
 function showLabels(keys){Object.entries(LABS).forEach(([k,l])=>{const on=l.v===view&&(keys?keys.includes(k):labelsOn&&l.def&&(!l.need||l.need()));l.d.classList.toggle('off',!on)})}
 $('bLab').classList.toggle('on',labelsOn)
@@ -341,13 +512,29 @@ function setView(v,home=true){
  $('answers').style.display=(v==='meter'&&S.ans>=0&&!story())?'flex':'none';placeAnswers();showLabels()
  if(home)flyTo(c.home.p,c.home.t)
 }
-const anims=[];const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2
-function anim(dur,fn){return new Promise(res=>anims.push({t0:performance.now(),dur,fn,res}))}
-const wait=ms=>new Promise(r=>setTimeout(r,ms))
+const anims=[],waits=new Set();const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2
+let rush=false // while true, every animation and pause finishes at once
+function anim(dur,fn){if(rush){fn(1);return Promise.resolve()}return new Promise(res=>anims.push({t0:performance.now(),dur,fn,res}))}
+const wait=ms=>rush?Promise.resolve():new Promise(r=>{const w={r,t:setTimeout(()=>{waits.delete(w);r()},ms)};waits.add(w)})
 let coverA=0,coverT=0
-async function setCover(open){S.open=open;coverT=open?-1.62:0;$('bCover').textContent=open?'Close cover':'Open cover';await wait(650)}
-async function pour(key){
- const w=wet[key];if(S[key])return
+// Finish whatever is still moving (a pour, the cover, a reading) right away, so the next
+// story step starts from a settled meter instead of the open cover hiding the screen.
+let settling=null
+function settle(){return settling||(settling=(async()=>{
+ const moving=()=>anims.length||waits.size||S.busy||wet.in.p||wet.out.p
+ if(!moving())return false
+ rush=true
+ for(let n=0;n<5000&&(moving()||n<20);n++){ // let the waiting steps run on (no timers, so it is instant)
+  anims.splice(0).forEach(a=>{a.fn(1);a.res()})
+  waits.forEach(w=>{clearTimeout(w.t);w.r()});waits.clear()
+  await null
+ }
+ rush=false;coverA=coverT;return true
+})().finally(()=>{settling=null}))}
+async function setCover(open){S.open=open;coverT=open?-1.62:0;$('bCover').textContent=tr(open?'cClose':'cOpen');await wait(650)}
+// one pour per funnel at a time: a second tap while it is pouring waits for the same pour
+function pour(key){const w=wet[key];if(S[key])return Promise.resolve();if(!w.p)w.p=doPour(key,w).finally(()=>{w.p=null});return w.p}
+async function doPour(key,w){
  if(!S.open)await setCover(true)
  w.cup.visible=true;w.stream.visible=true
  await anim(1700,p=>{const top=7.4,bot=4.0-1.45+1.15*p;w.stream.scale.y=top-bot;w.stream.position.y=(top+bot)/2;w.stream.material.opacity=0.85*Math.min(1,p*6,(1-p)*6+0.2);setLevel(w,ease(p)*0.92)})
@@ -387,28 +574,36 @@ renderer.domElement.addEventListener('pointerdown',stopSpin)
 
 /* =========================== THE STORY =========================== */
 let cycle=null
+// the heading and text of each step come from the English / Arabic table (steps)
 const STEPS=[
- {v:'farm',h:'The problem',p:'Liwa\'s date palms are watered with salty groundwater. Every watering leaves salt in the soil, so farms use extra water to wash it below the roots: about 57,000 m³ per hectare a year, almost twice the Environment Agency\'s ceiling. Yet the soil around the roots stays salty, and no farm can tell whether the water is doing its job.',cam:[54,12,84],tgt:[0,4,0],show:['fPalm','fWell','fAqu'],go:()=>{reset();flow(true)}},
- {v:'farm',h:'Where the water comes from',p:'The farm pumps it from the aquifer, the groundwater under the sand. In Liwa this water is salty, up to about 22 dS/m, and its level is falling. A drip line carries it to every palm.',cam:[38,2,48],tgt:[7,-7,6],show:['fAqu','fWell','fPipe'],go:()=>flow(true)},
- {v:'farm',h:'Where the water goes',p:'The palm takes up the water and leaves the salt behind in the soil. Only the water that drains past the roots carries salt away. Too little, and salt builds up around the roots and the yield falls. Too much, and water from the aquifer is wasted.',cam:[4,-1,41],tgt:[-3,-6,9],show:['fRoots','fDown','fSalt'],go:()=>flow(true)},
- {v:'farm',h:'Two samples, once a week',p:'IN: catch a little water straight from the dripper. OUT: a small cup buried about 1 m under the same dripper catches the water that got past the roots; pull it up the thin tube with a syringe. Nothing in the ground needs power.',cam:[7,4,33],tgt:[-3,-4,9],show:['fIn','fTube','fCup'],go:()=>flow(true)},
- {v:'meter',h:'Pour them in',p:'Open the flip cover and pour each sample into its own funnel, from a cup, a syringe or a bottle: blue for IN, amber for OUT. Extra water runs out of the spouts, away from the electronics.',cam:[9.5,9,15],tgt:[0,3,3.2],show:['in','out','spout'],go:async()=>{if(S.in&&S.out)return;await pour('in');await pour('out')}},
- {v:'meter',h:'Close the cover, press the button',p:'Close the cover, then press the one button in the middle, under your thumb. Seep measures the salt in both samples and corrects for temperature. The camera underneath reads the palm\'s QR tag, so each reading is saved for the right palm.',cam:[7.5,10,6.5],tgt:[0,4,-1.6],show:['button','camera'],go:()=>read(0)},
- {v:'meter',h:'One clear answer',p:'Seep works out the leaching fraction, LF = salt in ÷ salt out: the share of the water that carried salt below the roots. It compares LF with what the palm needs for that water (the FAO leaching requirement). Here LF is 0.41 and the palm needs 0.22, so this farm can water about 24 % less. On a Liwa South farm, which applies about 57,000 m³ per hectare a year, that is about 13,600 m³ saved per hectare every year. (Example values.)',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:()=>read(0)},
- {v:'meter',h:'Five possible answers',p:'Water less, save X % · OK, keep going · Water more · Water too salty: blend or treat · No drainage reached the cup. The answer is worked out on the meter by fixed rules, so it is the same every time.',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:async()=>{await read(0);let i=0;cycle=setInterval(()=>{i=(i+1)%5;screen('ans',i)},1700)}},
- {v:'meter',phone:true,h:'Anyone can use it, and the AI says what to do',p:'There is nothing to set up and no numbers to work out, so anyone, of any age, can take a reading. The phone app\'s AI then looks at each palm\'s history, the salt-crust photo and the farm map, and says what to do next, by voice in Arabic, Urdu or English. A free satellite map shows which palms to check first. The AI explains; it never changes the measured answer.',cam:[2,31,31],tgt:[-5.5,-1.5,4.5],show:['phone','screen'],go:()=>read(0)}]
-let step=0
+ {v:'farm',cam:[54,12,84],tgt:[0,4,0],show:['fPalm','fWell','fAqu'],go:()=>{reset();flow(true)}},
+ {v:'farm',cam:[38,2,48],tgt:[7,-7,6],show:['fAqu','fWell','fPipe'],go:()=>flow(true)},
+ {v:'farm',cam:[4,-1,41],tgt:[-3,-6,9],show:['fRoots','fDown','fSalt'],go:()=>flow(true)},
+ {v:'farm',cam:[7,4,33],tgt:[-3,-4,9],show:['fIn','fTube','fCup'],go:()=>flow(true)},
+ {v:'meter',cam:[9.5,9,15],tgt:[0,3,3.2],show:['in','out','spout'],go:async()=>{if(S.in&&S.out)return;await pour('in');await pour('out')}},
+ {v:'meter',cam:[7.5,10,6.5],tgt:[0,4,-1.6],show:['button','camera'],go:()=>read(0)},
+ {v:'meter',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:()=>read(0)},
+ {v:'meter',cam:[0,9.5,4.2],tgt:[0,4.4,-5],show:['screen'],go:async()=>{await read(0);if(!story()||step!==7)return;let i=0;cycle=setInterval(()=>{i=(i+1)%5;screen('ans',i)},1700)}},
+ {v:'meter',phone:true,cam:[2,31,31],tgt:[-5.5,-1.5,4.5],show:['phone','screen'],go:()=>read(0)}]
+let step=0,goId=0
 STEPS.forEach((_,k)=>{const d=document.createElement('span');d.onclick=()=>go(k);$('dots').appendChild(d)})
-function go(k){
+function capText(){const [h,p]=tr('steps')[step]
+ $('capN').textContent=tr('stepN').replace('{n}',step+1).replace('{m}',STEPS.length);$('capH').textContent=h;$('capP').textContent=p
+ $('cNext').textContent=tr(step===STEPS.length-1?'finish':'next')}
+async function go(k){
  if(cycle){clearInterval(cycle);cycle=null}
- step=Math.max(0,Math.min(STEPS.length-1,k));const s=STEPS[step]
+ step=Math.max(0,Math.min(STEPS.length-1,k));const s=STEPS[step],my=++goId
  controls.autoRotate=false
  if(view!==s.v)setView(s.v,false)
  showPhone(!!s.phone)
- $('capN').textContent=`STEP ${step+1} OF ${STEPS.length}`;$('capH').textContent=s.h;$('capP').textContent=s.p
- $('cBack').disabled=step===0;$('cNext').textContent=step===STEPS.length-1?'Finish':'Next'
+ capText();$('cBack').disabled=step===0
  document.querySelectorAll('#dots span').forEach((d,j)=>d.classList.toggle('on',j===step))
- showLabels(s.show);flyTo(V(...s.cam),V(...s.tgt));s.go()
+ showLabels(s.show);flyTo(V(...s.cam),V(...s.tgt))
+ const skipped=await settle() // a pour or reading still running from the last step finishes at once
+ if(my!==goId||!story())return
+ // skipped ahead past the pour: shut the cover at once so it never hides the screen and button
+ if(skipped&&step>4&&S.open){S.open=false;coverT=coverA=0;$('bCover').textContent=tr('cOpen')}
+ s.go()
 }
 function startStory(){document.body.classList.add('story');$('answers').style.display='none';go(0)}
 function endStory(){if(cycle){clearInterval(cycle);cycle=null}document.body.classList.remove('story');showLabels();const h=VIEWS[view].home;phone.visible?flyTo(V(2,26,24),V(-5.5,1,1)):flyTo(h.p,h.t);if(S.ans>=0&&view==='meter')showAnswer(S.ans)}
@@ -418,11 +613,25 @@ $('cBack').onclick=()=>go(step-1)
 $('cExit').onclick=endStory
 addEventListener('keydown',e=>{if(!story())return;if(e.key==='ArrowRight')$('cNext').click();if(e.key==='ArrowLeft')go(step-1);if(e.key==='Escape')endStory()})
 
+// switching language updates the 3D labels, the cover button and an open story step
+function relang(){Object.entries(LABS).forEach(([k,l])=>{l.d.innerHTML=tr('L_'+k)});$('bCover').textContent=tr(S.open?'cClose':'cOpen');if(story())capText()}
+addEventListener('langchange',relang);relang()
 setView('meter',false);camera.position.copy(VIEWS.meter.home.p);controls.target.copy(VIEWS.meter.home.t)
-addEventListener('resize',()=>{placeAnswers();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);labelR.setSize(innerWidth,innerHeight)})
+// on wider screens, move the 3D view sideways so the summary card does not cover the meter
+function frame(){
+ const h=$('hud'),r=h.getBoundingClientRect(),on=innerWidth>=760&&!story()&&r.width>0
+ const s=on?Math.round((document.documentElement.dir==='rtl'?innerWidth-r.left:r.right)/2):0
+ if(s)camera.setViewOffset(innerWidth,innerHeight,document.documentElement.dir==='rtl'?s:-s,0,innerWidth,innerHeight);else camera.clearViewOffset()
+}
+new ResizeObserver(frame).observe($('hud'));addEventListener('langchange',frame)
+new MutationObserver(frame).observe(document.body,{attributes:true,attributeFilter:['class']})
+addEventListener('resize',()=>{placeAnswers();camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();frame();renderer.setSize(innerWidth,innerHeight);labelR.setSize(innerWidth,innerHeight)})
+frame()
+let lastNow=0
 renderer.setAnimationLoop(now=>{
  for(let j=anims.length-1;j>=0;j--){const a=anims[j],p=Math.min(1,(now-a.t0)/a.dur);a.fn(p);if(p>=1){anims.splice(j,1);a.res()}}
- coverA+=(coverT-coverA)*0.12;pivot.rotation.x=coverA
+ const dt=Math.min(0.1,(now-(lastNow||now))/1000);lastNow=now // the cover moves by time, not by frame count
+ coverA+=(coverT-coverA)*(1-Math.exp(-dt*9));pivot.rotation.x=coverA
  if(farm.visible&&flowOn)updateStreams(now/1000)
  if(fly){const p=Math.min(1,(now-fly.s)/fly.dur),e=ease(p);camera.position.lerpVectors(fly.p0,fly.p,e);controls.target.lerpVectors(fly.t0,fly.t,e);if(p>=1)fly=null}
  controls.update();renderer.render(scene,camera);labelR.render(scene,camera)
