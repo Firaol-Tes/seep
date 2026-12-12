@@ -29,6 +29,8 @@ Farms already apply far more water than the official ceiling, yet the soil aroun
 
 The number that answers this is the **leaching fraction (LF)**: the share of the applied water that drains below the roots and carries salt with it [4, 5]. What a palm needs is the **leaching requirement (LR)**, given by the FAO formula for the salinity of the water [4]. Farmers have no simple, affordable tool that measures LF.
 
+**Other tools estimate the leaching fraction; Seep measures it.** Irrigation calculators and advice apps work out a palm's water from the weather and the FAO formulas, then assume how much of it drains below the roots. Satellites see palms weaken, but not why. Seep looks at the water that actually leaves the root zone.
+
 ## 2. The idea
 
 1. **A small cup under the roots.** Under one dripper, a funnel and a small cup are buried about 1 m deep, with a thin tube up to the surface. It has no electronics. It catches some of the water that got past the roots.
@@ -45,6 +47,7 @@ The number that answers this is the **leaching fraction (LF)**: the share of the
 | **No drainage reached the cup** | The cup is empty | Salt is building up: one deep watering, then check again in 2 days |
 
 5. **Where to look first.** A free Sentinel-2 satellite map [6] flags the palms that look most stressed, so the farmer samples those first. Every reading records whether the flag was right.
+   **Farm history from space:** each owner also sees their own farm since winter 2016–17, as pictures rather than charts: the parts that got weaker painted red, the parts that got stronger green, compared with the neighbour farms, with one plain sentence read aloud. The satellite shows *that* the palms changed; Seep's reading shows *whether salt is the reason*.
 6. **AI analysis in the app.** The app keeps each palm's history. Its AI looks at the readings over time, the salt-crust photo taken by the meter's camera and the farm map, finds the trends (for example, salt building up in one block for three weeks), and explains them in plain words, by voice in Arabic, Urdu and English. A weekly card goes to the pump worker by WhatsApp.
 
 The answer itself is worked out **on the meter**, by fixed rules from the measurement and the FAO formula, so it is the same every time. The AI analyses, explains and translates, but it never changes the measured numbers or the answer.
